@@ -61,3 +61,9 @@ server-side calling/SMS service.
   and turns off fades and ripples.
 
 This is not a diagnosis or a treatment.
+
+---
+
+This repository also contains **ECHO** (Every Choice Has an Impact), a food,
+plastic and clothing consumption tracker, in [`echo/`](echo/README.md). It is a
+separate Next.js app with its own `package.json`.
