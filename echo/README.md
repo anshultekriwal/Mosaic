@@ -28,6 +28,10 @@ No environment variables are needed. Guest mode and demo mode store everything i
 
 Open `/start?demo=1`, or choose **Explore the demo** on `/start`. A fictional person ("Ria") with ten weeks of history, scored by the same engine, with goals, badges and points. Every demo screen carries a "Demo mode" banner, and demo data is kept in a separate slot, so it never touches a guest's own data.
 
+## Single-file build (claude.ai artifact)
+
+`npm run build:artifact` packages the same components into one self-contained `dist-artifact/index.html` (Vite, inlined fonts and styles), with `next/link` and `next/navigation` swapped for a hash router in `artifact/shims/`. Pages are addressed as `#impact`, `#log-checkin`, `#demo` and so on. This is the version published as a shareable link. Data still lives in each viewer's own browser storage, and file downloads are blocked inside the artifact viewer, so Profile also offers **Copy my data**.
+
 ## Stack
 
 Next.js 16 (App Router, all routes static), React 19, TypeScript, Tailwind CSS 4, Recharts, Lucide, Zod, Vitest, Playwright, and optionally Supabase (auth and sync). UI primitives are hand-written in `src/components/ui.tsx` (shadcn-style) rather than generated, because the shadcn registry isn't reachable from the build environment. Fonts (DM Sans, Fraunces) are self-hosted via Fontsource, so builds need no network.

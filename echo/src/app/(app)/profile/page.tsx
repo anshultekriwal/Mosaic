@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Download, FileUp, RefreshCw, Trash2, UserRound, Cloud } from "lucide-react";
+import { Copy, Download, FileUp, RefreshCw, Trash2, UserRound, Cloud } from "lucide-react";
 import { Button, Card, EmptyState, LinkButton, LoadingPage, PageHeader, Toggle } from "@/components/ui";
 import { actions, useEcho } from "@/lib/state/store";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -75,10 +75,23 @@ export default function ProfilePage() {
                 a.download = `echo-data-${new Date().toISOString().slice(0, 10)}.json`;
                 a.click();
                 URL.revokeObjectURL(a.href);
-                setMsg("Exported. The file contains everything ECHO stores about you.");
+                setMsg("Export started. If no file appears (some embedded viewers block downloads), use Copy my data.");
               }}
             >
               <Download className="h-4 w-4" /> Export my data
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(actions.exportJson());
+                  setMsg("Copied. Paste it into a .json file to keep a backup.");
+                } catch {
+                  setMsg("Couldn't copy here. Try Export instead.");
+                }
+              }}
+            >
+              <Copy className="h-4 w-4" /> Copy my data
             </Button>
             {!demo && (
               <>

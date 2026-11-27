@@ -1,0 +1,66 @@
+import { StrictMode, Suspense, type ComponentType } from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/fraunces";
+import "../src/app/globals.css";
+import { useRouteName } from "./shims/router";
+import { LoadingPage } from "@/components/ui";
+import AppLayout from "../src/app/(app)/layout";
+import Landing from "../src/app/page";
+import Start from "../src/app/(app)/start/page";
+import Assess from "../src/app/(app)/assess/page";
+import Results from "../src/app/(app)/results/page";
+import Impact from "../src/app/(app)/impact/page";
+import Log from "../src/app/(app)/log/page";
+import Insights from "../src/app/(app)/insights/page";
+import Actions from "../src/app/(app)/actions/page";
+import Goals from "../src/app/(app)/goals/page";
+import Rewards from "../src/app/(app)/rewards/page";
+import Community from "../src/app/(app)/community/page";
+import Explore from "../src/app/(app)/explore/page";
+import About from "../src/app/(app)/about/page";
+import Methodology from "../src/app/(app)/methodology/page";
+import Profile from "../src/app/(app)/profile/page";
+import Account from "../src/app/(app)/account/page";
+
+const PAGES: Record<string, ComponentType> = {
+  demo: Start,
+  start: Start,
+  assess: Assess,
+  results: Results,
+  impact: Impact,
+  log: Log,
+  "log-checkin": Log,
+  insights: Insights,
+  actions: Actions,
+  goals: Goals,
+  rewards: Rewards,
+  community: Community,
+  explore: Explore,
+  about: About,
+  methodology: Methodology,
+  profile: Profile,
+  account: Account,
+};
+
+const TITLES: Record<string, string> = { "": "ECHO. Every Choice Has an Impact." };
+
+function App() {
+  const name = useRouteName();
+  if (typeof document !== "undefined") document.title = TITLES[name] ?? `${name.charAt(0).toUpperCase()}${name.slice(1).replace("-", " ")} · ECHO`;
+  const Page = PAGES[name];
+  if (!Page) return <Landing />;
+  return (
+    <AppLayout>
+      <Suspense fallback={<LoadingPage />}>
+        <Page key={name} />
+      </Suspense>
+    </AppLayout>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

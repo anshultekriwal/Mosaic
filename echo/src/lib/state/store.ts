@@ -49,7 +49,11 @@ function read(key: string): AppState | null {
 function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
-  slot = localStorage.getItem(KEYS.active) === "demo" ? "demo" : "guest";
+  try {
+    slot = localStorage.getItem(KEYS.active) === "demo" ? "demo" : "guest";
+  } catch {
+    slot = "guest"; // storage blocked: run in memory
+  }
   state = read(KEYS[slot]);
   if (slot === "demo" && !state) {
     state = buildDemoState();
@@ -251,7 +255,11 @@ export const actions = {
   /** Deletes everything stored by ECHO in this browser. */
   deleteAll() {
     load();
-    for (const k of Object.keys(localStorage)) if (k.startsWith("echo:")) localStorage.removeItem(k);
+    try {
+      for (const k of Object.keys(localStorage)) if (k.startsWith("echo:")) localStorage.removeItem(k);
+    } catch {
+      /* storage blocked */
+    }
     state = null;
     slot = "guest";
     emit();
