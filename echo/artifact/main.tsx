@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, type ComponentType } from "react";
+import { StrictMode, Suspense, useEffect, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/fraunces";
@@ -47,7 +47,9 @@ const TITLES: Record<string, string> = { "": "ECHO. Every Choice Has an Impact."
 
 function App() {
   const name = useRouteName();
-  if (typeof document !== "undefined") document.title = TITLES[name] ?? `${name.charAt(0).toUpperCase()}${name.slice(1).replace("-", " ")} · ECHO`;
+  useEffect(() => {
+    document.title = TITLES[name] ?? `${name.charAt(0).toUpperCase()}${name.slice(1).replace("-", " ")} · ECHO`;
+  }, [name]);
   const Page = PAGES[name];
   if (!Page) return <Landing />;
   return (
