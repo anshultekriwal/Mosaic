@@ -51,17 +51,6 @@ export function RippleIllustration() {
           />
         ))}
         <Leaf transform={`translate(${C} ${C}) rotate(35) scale(2.7)`} />
-        {RINGS.map((ring, i) => {
-          const w = 22 + ring.label.length * 8.6;
-          return (
-            <g key={ring.label} transform={`translate(${C} ${C - ring.r})`} onMouseEnter={() => setActive(i)} onMouseLeave={() => setActive(null)} style={{ cursor: "default" }}>
-              <rect x={-w / 2} y={-14} width={w} height={28} rx={14} fill="#FFFDF8" stroke={ring.color} strokeWidth={1.8} />
-              <text y={5.5} textAnchor="middle" fontSize="16" fontFamily="Georgia, serif" fontWeight="700" fill="#20342F">
-                {ring.label}
-              </text>
-            </g>
-          );
-        })}
       </svg>
       <figcaption className="w-full">
         <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-1">
