@@ -28,6 +28,16 @@ No environment variables are needed. Guest mode and demo mode store everything i
 
 Open `/start?demo=1`, or choose **Explore the demo** on `/start`. A fictional person ("Ria") with ten weeks of history, scored by the same engine, with goals, badges and points. Every demo screen carries a "Demo mode" banner, and demo data is kept in a separate slot, so it never touches a guest's own data.
 
+## Live site (GitHub Pages)
+
+ECHO is published at **https://anshultekriwal.github.io/Mosaic/echo/**, alongside PLAY ON at the site root. To publish changes, commit them and run:
+
+```bash
+cd echo && npm run deploy:pages
+```
+
+This builds the single-file version and commits it to the `echo/` folder of the `gh-pages` branch, leaving everything else on that branch untouched. GitHub Pages updates within a minute or two.
+
 ## Single-file build (claude.ai artifact)
 
 `npm run build:artifact` packages the same components into one self-contained `dist-artifact/index.html` (Vite, inlined fonts and styles), with `next/link` and `next/navigation` swapped for a hash router in `artifact/shims/`. Pages are addressed as `#impact`, `#log-checkin`, `#demo` and so on. This is the version published as a shareable link. Data still lives in each viewer's own browser storage, and file downloads are blocked inside the artifact viewer, so Profile also offers **Copy my data**.

@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "build:artifact": "vite build --config artifact/vite.config.mts"
+    "build:artifact": "vite build --config artifact/vite.config.mts",
+    "deploy:pages": "bash scripts/deploy-pages.sh"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
