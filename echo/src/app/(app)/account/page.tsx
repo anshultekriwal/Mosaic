@@ -29,7 +29,7 @@ export default function AccountPage() {
       {!configured ? (
         <Card className="p-6">
           <Cloud className="h-6 w-6 text-forest" aria-hidden />
-          <h2 className="mt-3 font-display text-xl font-semibold">Accounts aren&apos;t switched on in this version</h2>
+          <h2 className="mt-3 font-display font-semibold t-sub">Accounts aren&apos;t switched on in this version</h2>
           <p className="mt-2 text-sm text-ink-soft">
             This deployment runs without a server, so everything stays in your browser. You can still keep a copy of your data, or move it to another device, with Export and Import in Profile.
           </p>

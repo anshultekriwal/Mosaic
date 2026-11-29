@@ -62,8 +62,8 @@ export function Onboarding() {
         <div className="animate-rise">
           <div className="mb-8 text-center">
             <EchoMark className="mx-auto h-16 w-16" />
-            <h1 className="mt-5 font-display text-4xl font-semibold md:text-5xl">Let&apos;s find your ECHO.</h1>
-            <p className="mt-3 text-lg text-ink-soft">About five minutes for your first score. You can skip anything you&apos;re not sure about.</p>
+            <h1 className="mt-5 font-display font-semibold t-title">Let&apos;s find your ECHO.</h1>
+            <p className="mt-3 text-ink-soft">About five minutes for your first score. You can skip anything you&apos;re not sure about.</p>
           </div>
 
           {hasProgress && (
@@ -237,7 +237,7 @@ function StepHead({ n, title, children, onBack }: { n: number; title: string; ch
         <ArrowLeft className="h-4 w-4" /> Back
       </button>
       <Eyebrow>Step {n} of 2</Eyebrow>
-      <h1 className="mt-1 font-display text-3xl font-semibold md:text-4xl">{title}</h1>
+      <h1 className="mt-1 font-display font-semibold t-title">{title}</h1>
       <p className="mt-2 text-ink-soft">{children}</p>
     </div>
   );

@@ -43,8 +43,8 @@ const CH: Record<Id, {
     photos: ["explore-food-1", "explore-food-2"],
     title: "What we buy, what we eat, what we waste",
     story: [
-      "Food waste happens in the gap between what we buy and what we actually eat. Produce bought in bulk spoils before it is cooked. Leftovers are forgotten at the back of the fridge. Plates are filled with more than we finish.",
-      "Each of these moments is small, but they repeat in millions of homes every day.",
+      "Food waste often occurs due to the gap between what we buy and what we actually consume. Fresh produce spoils before it can be used, leftovers are forgotten at the back of the fridge, and plates are filled with more food than we can finish.",
+      "Each of these moments may seem small, but repeated across millions of households, they contribute to a much larger problem.",
     ],
     structural: "Household waste is also shaped by things individuals don't control: how fresh produce is when it reaches us, pack sizes, and whether wet waste is collected separately for composting.",
   },
@@ -62,8 +62,8 @@ const CH: Record<Id, {
     photos: ["explore-plastic-1", "explore-plastic-2"],
     title: "Convenient to use, difficult to get rid of",
     story: [
-      "Single-use plastic is designed for convenience: a bottle on the go, a bag at the counter, a container for tonight's delivery. It is used for minutes.",
-      "Disposal is the hard part. Whether plastic is recycled depends on it being clean, separated from wet waste, and collected by a system with the capacity to process it.",
+      "Single-use plastic is built around convenience: a bottle grabbed on the go, a bag picked up at the counter, or a container for tonight's food delivery. Often, it is used for just a few minutes before being thrown away.",
+      "But what happens after we discard it is far more complicated. Whether plastic can be recycled depends on several factors: it needs to be properly collected, kept clean and separated from wet waste, and processed through a system equipped to handle it. Without these systems in place, much of the plastic we discard never makes it to recycling.",
     ],
     structural: "Much plastic is unavoidable for individuals: products come packaged, and recycling depends on municipal collection, sorting capacity and producers taking responsibility for their packaging.",
   },
@@ -81,8 +81,8 @@ const CH: Record<Id, {
     photos: ["explore-textiles-1", "explore-textiles-2"],
     title: "Buying more, wearing less",
     story: [
-      "Clothes have become cheaper and trends faster. Garments are bought more often and worn fewer times before they are put away or thrown out.",
-      "Textile waste starts even earlier: in cutting rooms and factories, as offcuts and rejected pieces, before a garment ever reaches a shop.",
+      "Clothes have become more affordable, while fashion trends move faster than ever. As a result, garments are bought more frequently and worn fewer times before being discarded or left unused in our wardrobes.",
+      "But textile waste begins long before clothes reach the shops. In factories and cutting rooms, large amounts of fabric are discarded as offcuts and rejected pieces, often before a garment is even made.",
     ],
     structural: "A large share of textile waste is created during manufacturing. Recycling blended fabrics at scale also needs infrastructure that is still developing.",
   },
@@ -90,12 +90,12 @@ const CH: Record<Id, {
 
 export function ExploreStory() {
   return (
-    <div>
+    <div className="justify-paras">
       <header className="bg-moss text-ivory">
         <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage">Explore India</p>
-          <h1 className="mt-3 font-display text-4xl font-semibold leading-tight sm:whitespace-nowrap md:text-6xl">India&apos;s Consumption Story</h1>
-          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-ivory/85">
+          <h1 className="mt-3 font-display font-semibold sm:whitespace-nowrap t-title">India&apos;s Consumption Story</h1>
+          <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-ivory/85">
             <p>
               Every day, millions of choices shape what we consume and what we throw away. From the food on our plates to the plastic in our packaging and the clothes in our wardrobes, our everyday habits contribute to India&apos;s growing waste challenge.
             </p>
@@ -142,7 +142,7 @@ function Chapter({ s, idx }: { s: NationalStat; idx: number }) {
         <p className={cn("text-xs font-semibold uppercase tracking-[0.18em]", c.accent)}>
           Chapter {idx + 1} · {c.name} · {c.tagline}
         </p>
-        <h2 id={`${s.id}-h`} className="mt-3 font-display text-4xl font-semibold leading-tight md:text-5xl">
+        <h2 id={`${s.id}-h`} className="mt-3 font-display font-semibold t-title">
           {c.title}
         </h2>
 
@@ -151,7 +151,7 @@ function Chapter({ s, idx }: { s: NationalStat; idx: number }) {
             <p className={cn("font-display font-semibold leading-none", c.accent)}>
               <span className="text-7xl md:text-8xl">{s.amount.split(" ")[0]}</span> <span className="text-3xl">{s.amount.split(" ").slice(1).join(" ")}</span>
             </p>
-            <p className="mt-3 text-lg font-semibold">{s.cardLabel}</p>
+            <p className="mt-3 font-semibold">{s.cardLabel}</p>
             <p className="text-sm text-ink-mute">{s.meta}</p>
             {s.note && <p className={cn("mt-4 rounded-xl px-4 py-3 font-semibold", c.box, c.boxInk)}>{s.note}</p>}
             <div className="mt-6 space-y-3 leading-relaxed text-ink-soft">

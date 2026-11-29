@@ -26,7 +26,7 @@ export default function GoalsPage() {
             </PageHeader>
 
             <section aria-labelledby="active-h">
-              <h2 id="active-h" className="mb-4 font-display text-2xl font-semibold">
+              <h2 id="active-h" className="mb-4 font-display font-semibold t-sub">
                 Active ({active.length})
               </h2>
               {active.length ? (
@@ -47,7 +47,7 @@ export default function GoalsPage() {
             {suggestions.length > 0 && (
               <section aria-labelledby="sugg-h" className="mt-12">
                 <Eyebrow>Suggested next actions</Eyebrow>
-                <h2 id="sugg-h" className="mb-4 mt-1 font-display text-2xl font-semibold">
+                <h2 id="sugg-h" className="mb-4 mt-1 font-display font-semibold t-sub">
                   Ready-made goals for you
                 </h2>
                 <div className="grid gap-5 md:grid-cols-3">
@@ -60,7 +60,7 @@ export default function GoalsPage() {
 
             {done.length > 0 && (
               <section aria-labelledby="done-h" className="mt-12">
-                <h2 id="done-h" className="mb-4 font-display text-2xl font-semibold">
+                <h2 id="done-h" className="mb-4 font-display font-semibold t-sub">
                   Completed ({done.length})
                 </h2>
                 <div className="grid gap-5 md:grid-cols-2">
@@ -73,7 +73,7 @@ export default function GoalsPage() {
 
             {archived.length > 0 && (
               <section aria-labelledby="arch-h" className="mt-12">
-                <h2 id="arch-h" className="mb-4 font-display text-xl font-semibold text-ink-soft">
+                <h2 id="arch-h" className="mb-4 font-display font-semibold text-ink-soft t-sub">
                   Archived
                 </h2>
                 <div className="grid gap-5 md:grid-cols-2">
@@ -106,7 +106,7 @@ function GoalCard({ p }: { p: GoalProgress }) {
               <Pill>{p.goal.source === "scenario" ? "From a scenario" : p.goal.source === "custom" ? "Custom" : "Suggested"}</Pill>
             )}
           </div>
-          <h3 className="mt-2 font-display text-xl font-semibold">{p.goal.title}</h3>
+          <h3 className="mt-2 font-display font-semibold t-card">{p.goal.title}</h3>
           <p className="mt-1 text-sm text-ink-soft">
             {m.label} {p.goal.comparator === "lte" ? "≤" : "≥"} {p.goal.target} {m.unit}, {p.goal.weeks} check-in{p.goal.weeks > 1 ? "s" : ""} in a row. Since {weekLabel(p.goal.startWeek, { short: true })}.
           </p>
@@ -164,7 +164,7 @@ function CustomGoal() {
         </Button>
       ) : (
         <Card className="animate-rise p-5">
-          <h2 className="font-display text-xl font-semibold">Create a goal</h2>
+          <h2 className="font-display font-semibold t-sub">Create a goal</h2>
           <div className="mt-4 grid gap-5 md:grid-cols-3">
             <label className="text-sm font-semibold">
               What to track

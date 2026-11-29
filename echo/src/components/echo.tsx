@@ -76,7 +76,7 @@ export function CategoryCard({ cat, result, trend, detailed = true }: { cat: Cat
         <div>
           <div className="flex items-center gap-2">
             <m.icon className="h-4 w-4 text-ink-mute" aria-hidden />
-            <h3 className="font-display text-xl font-semibold">{m.impactLabel}</h3>
+            <h3 className="font-display font-semibold t-card">{m.impactLabel}</h3>
           </div>
           <p className="text-sm text-ink-soft">{c.score == null ? "Not enough answers to score" : `${c.score} / 100 · ${milestoneFor(c.score).label}`}</p>
           {trend != null && (

@@ -21,10 +21,12 @@ export default function CommunityPage() {
   const isDemoMode = state?.mode === "demo";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 md:py-12">
-      <PageHeader eyebrow="Community" title="See how your community is making an impact">
-        Explore how your ECHO Score compares with others in your community. Discover shared habits, celebrate collective progress and see how individual choices come together to create a bigger impact. Remember, it&apos;s not about being ahead of others, but about taking steps towards more conscious living together.
-        <span className="mt-3 block text-sm text-ink-mute">ECHO only shows comparisons built from real, consenting people: never invented averages, and never anyone&apos;s individual answers.</span>
+    <div className="justify-paras mx-auto max-w-5xl px-4 py-8 md:py-12">
+      <PageHeader eyebrow="Community" title={<span className="md:whitespace-nowrap">See how your community is making an impact</span>}>
+        <p>
+          Explore how your ECHO Score compares with others in your community. Discover shared habits, celebrate collective progress and see how individual choices come together to create a bigger impact. Remember, it&apos;s not about being ahead of others, but about taking steps towards more conscious living together.
+        </p>
+        <p className="mt-3 text-sm text-ink-mute">ECHO only shows comparisons built from real, consenting people: never invented averages, and never anyone&apos;s individual answers.</p>
       </PageHeader>
 
       <div className="grid gap-5 md:grid-cols-[1.3fr_1fr]">
@@ -34,7 +36,7 @@ export default function CommunityPage() {
               <Users className="h-5 w-5 text-forest" aria-hidden />
             </span>
             <div>
-              <h2 className="font-display text-xl font-semibold">{state?.profile?.city ? `${state.profile.city}` : "Your area"}: not enough participants yet</h2>
+              <h2 className="font-display font-semibold t-sub">{state?.profile?.city ? `${state.profile.city}` : "Your area"}: not enough participants yet</h2>
               <p className="mt-1 text-sm text-ink-soft">
                 Comparisons unlock when at least {MIN_COHORT} distinct people who have opted in and checked in recently share a city or region. Smaller groups stay hidden so no one can be identified.
               </p>
@@ -72,7 +74,7 @@ export default function CommunityPage() {
 
       <section className="mt-10" aria-labelledby="example-h">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="example-h" className="font-display text-2xl font-semibold">
+          <h2 id="example-h" className="font-display font-semibold t-sub">
             What a comparison will look like
           </h2>
           <button type="button" aria-pressed={demo} onClick={() => setDemo((x) => !x)} className="rounded-full bg-[#FFF4DB] px-4 py-2 text-sm font-semibold text-[#6B4A00] ring-1 ring-[#E9D49A]">
@@ -103,7 +105,7 @@ export default function CommunityPage() {
 
       <section className="mt-12" aria-labelledby="survey-h">
         <Eyebrow>Research context</Eyebrow>
-        <h2 id="survey-h" className="mt-1 font-display text-2xl font-semibold">
+        <h2 id="survey-h" className="mt-1 font-display font-semibold t-sub">
           From the ECHO survey ({SURVEY.responses} responses)
         </h2>
         <p className="mt-1 text-sm text-ink-soft">{SURVEY.caveat} Shown as context for the project, not as a benchmark for you.</p>

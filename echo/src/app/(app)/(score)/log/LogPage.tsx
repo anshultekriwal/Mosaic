@@ -79,7 +79,7 @@ function FormSection({ n, title, description, children }: { n: number; title: st
       <div className="mb-4 flex items-baseline gap-3">
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sage text-sm font-semibold text-moss">{n}</span>
         <div>
-          <h2 className="font-display text-xl font-semibold">{title}</h2>
+          <h2 className="font-display font-semibold t-sub">{title}</h2>
           {description && <p className="text-sm text-ink-mute">{description}</p>}
         </div>
       </div>
@@ -218,7 +218,7 @@ function DailyLog({ events, week }: { events: LogEvent[]; week: WeekKey }) {
 
       <aside className="space-y-5" aria-label="This week">
         <Card className="p-5">
-          <h2 className="font-display text-xl font-semibold">This week so far</h2>
+          <h2 className="font-display font-semibold t-sub">This week so far</h2>
           <p className="text-sm text-ink-mute">{weekLabel(week)}</p>
           <dl className="mt-4 divide-y divide-line text-sm">
             {[
@@ -241,7 +241,7 @@ function DailyLog({ events, week }: { events: LogEvent[]; week: WeekKey }) {
           </LinkButton>
         </Card>
         <Card className="p-5">
-          <h2 className="font-display text-lg font-semibold">Entries this week</h2>
+          <h2 className="font-display font-semibold t-sub">Entries this week</h2>
           {thisWeek.length ? (
             <ul className="mt-2 max-h-72 divide-y divide-line overflow-auto">
               {thisWeek.map((e) => (
@@ -451,7 +451,7 @@ function CheckinForm({ week, which, setWhich }: { week: WeekKey; which: 0 | -1; 
 
       <Card className="overflow-hidden">
         <div className="border-b border-line bg-ivory px-5 py-4 md:px-7">
-          <h2 className="font-display text-xl font-semibold">4 · Habits</h2>
+          <h2 className="font-display font-semibold t-sub">4 · Habits</h2>
           <p className="text-sm text-ink-soft">
             Habits change slowly, so these are carried over from <strong className="text-ink">{habitFrom}</strong>. Change only the ones that were different this week. A summary appears in Insights under &ldquo;Your current habits&rdquo;.
           </p>
@@ -501,7 +501,7 @@ function CheckinTable({ title, note, rows }: { title: string; note: string; rows
   return (
     <section className="border-t border-line first:border-t-0">
       <div className="bg-ivory px-5 py-4 md:px-7">
-        <h2 className="font-display text-xl font-semibold">{title}</h2>
+        <h2 className="font-display font-semibold t-sub">{title}</h2>
         <p className="text-sm text-ink-soft">{note}</p>
       </div>
       <div className="overflow-x-auto">

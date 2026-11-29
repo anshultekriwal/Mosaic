@@ -36,14 +36,14 @@ export default function SettingsPage() {
 
       <div className="space-y-5">
         <Card className="space-y-6 p-6">
-          <h2 className="font-display text-xl font-semibold">Notifications and privacy</h2>
+          <h2 className="font-display font-semibold t-sub">Notifications and privacy</h2>
           <Toggle checked={p.weeklyReminder} onChange={(v) => actions.setReminder(v)} label="Weekly check-in reminder" description="Shown on your dashboard when this week's check-in is due. ECHO doesn't send emails or push notifications in this version." />
           <div className="h-px bg-line" />
           <Toggle checked={state.consent.community} onChange={(v) => actions.setConsent(v)} label="Anonymous community comparisons" description="Off by default. Only aggregated statistics, only for groups of 30 or more." />
         </Card>
 
         <Card className="p-6">
-          <h2 className="font-display text-xl font-semibold">Your data</h2>
+          <h2 className="font-display font-semibold t-sub">Your data</h2>
           <div className="mt-4 flex flex-wrap gap-3">
             <Button
               variant="secondary"
@@ -113,7 +113,7 @@ export default function SettingsPage() {
         <Card className="flex items-start gap-4 p-6">
           <Cloud className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden />
           <div>
-            <h2 className="font-display text-xl font-semibold">Account and sync</h2>
+            <h2 className="font-display font-semibold t-sub">Account and sync</h2>
             <p className="mt-1 text-sm text-ink-soft">{isSupabaseConfigured() ? "Create an account to keep your history across devices." : "Accounts aren't switched on in this version. Use Export to keep a copy or move to another device."}</p>
             <LinkButton href="/account" size="sm" variant="ghost" className="mt-2 px-0">
               Account options →
@@ -122,7 +122,7 @@ export default function SettingsPage() {
         </Card>
 
         <Card className="border border-[#E8C4B3] p-6">
-          <h2 className="font-display text-xl font-semibold text-[#8A3F20]">{demo ? "Leave the demo" : "Delete everything"}</h2>
+          <h2 className="font-display font-semibold t-sub">{demo ? "Leave the demo" : "Delete everything"}</h2>
           <p className="mt-1 text-sm text-ink-soft">
             {demo ? "Removes the fictional demo data and returns to your own." : "Permanently removes your profile, answers, scores, logs, goals and points from this browser. This can't be undone; export first if you want a copy."}
           </p>

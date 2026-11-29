@@ -11,7 +11,7 @@ export function ReadyCta() {
         ))}
       </svg>
       <div className="relative mx-auto flex max-w-2xl flex-col items-center px-4">
-        <h2 id="cta-h" className="font-display text-4xl font-semibold md:text-6xl">
+        <h2 id="cta-h" className="font-display font-semibold t-title">
           Ready to see your ECHO?
         </h2>
         <div className="mt-9 flex flex-wrap justify-center gap-3">

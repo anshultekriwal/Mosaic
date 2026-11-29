@@ -164,7 +164,7 @@ export default function ImpactPage() {
 
             {/* Categories */}
             <section aria-labelledby="cats-h" className="mt-10">
-              <h2 id="cats-h" className="mb-4 font-display text-2xl font-semibold">
+              <h2 id="cats-h" className="mb-4 font-display font-semibold t-sub">
                 Your score by category
               </h2>
               <div className="grid gap-5 md:grid-cols-3">
@@ -179,7 +179,7 @@ export default function ImpactPage() {
             {/* Numbers */}
             <section aria-labelledby="qty-h" className="mt-10">
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-                <h2 id="qty-h" className="font-display text-2xl font-semibold">
+                <h2 id="qty-h" className="font-display font-semibold t-sub">
                   My consumption and waste
                 </h2>
                 <p className="text-sm text-ink-mute">
@@ -210,7 +210,7 @@ export default function ImpactPage() {
 
             {/* Glimpses */}
             <section aria-labelledby="glimpse-h" className="mt-10">
-              <h2 id="glimpse-h" className="mb-4 font-display text-2xl font-semibold">
+              <h2 id="glimpse-h" className="mb-4 font-display font-semibold t-sub">
                 Across your ECHO
               </h2>
               <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -260,7 +260,7 @@ export default function ImpactPage() {
 
             {/* Perspective + community */}
             <section aria-labelledby="persp-h" className="mt-10">
-              <h2 id="persp-h" className="mb-4 font-display text-2xl font-semibold">
+              <h2 id="persp-h" className="mb-4 font-display font-semibold t-sub">
                 A bigger perspective
               </h2>
               <div className="grid gap-5 md:grid-cols-3">

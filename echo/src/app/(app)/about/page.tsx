@@ -21,10 +21,10 @@ const STATS = [
 
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-4xl px-4 py-12 md:py-16">
+    <article className="justify-paras mx-auto max-w-4xl px-4 py-12 md:py-16">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">About Us</p>
-      <h1 className="mt-3 font-display text-5xl font-semibold leading-tight">Making everyday consumption visible</h1>
-      <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
+      <h1 className="mt-3 font-display font-semibold t-title">Making everyday consumption visible</h1>
+      <div className="mt-6 space-y-4 leading-relaxed text-ink-soft">
         <p>
           Climate action is often discussed through large policies and national targets. The consequences of everyday choices, the food we waste, the plastic we discard, the clothes we buy, stay much harder to see.
         </p>
@@ -45,7 +45,7 @@ export default function AboutPage() {
       </p>
 
       <section className="mt-14" aria-labelledby="mission-h">
-        <h2 id="mission-h" className="font-display text-2xl font-semibold">
+        <h2 id="mission-h" className="font-display font-semibold t-sub">
           ECHO&apos;s mission
         </h2>
         <div className="mt-4 rounded-3xl bg-moss p-7 text-ivory md:p-9">
@@ -57,9 +57,9 @@ export default function AboutPage() {
             <p>Through personalised sustainability scores, behavioural insights and achievable weekly goals, ECHO makes conscious consumption more accessible, practical and achievable.</p>
           </div>
           <div className="my-6 h-px bg-ivory/20" />
-          <p className="font-display text-xl font-semibold text-terracotta">Small steps. Collective impact. A bigger ECHO.</p>
+          <p className="font-display text-xl font-semibold text-sage">Small steps. Collective impact. A bigger ECHO.</p>
         </div>
-        <h3 className="mt-8 font-display text-xl font-semibold">What ECHO ultimately wants to achieve</h3>
+        <h3 className="mt-8 font-display font-semibold t-card">What ECHO ultimately wants to achieve</h3>
         <ol className="mt-3 space-y-2">
           {AIMS.map(([t, d], i) => (
             <li key={t} className="flex gap-3 text-ink-soft">
@@ -73,10 +73,10 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14 rounded-3xl bg-sage-soft p-7 ring-1 ring-sage md:p-9" aria-labelledby="rq-h">
-        <h2 id="rq-h" className="font-display text-2xl font-semibold text-moss">
+        <h2 id="rq-h" className="font-display font-semibold text-moss t-sub">
           Research question
         </h2>
-        <p className="mt-4 text-xl italic leading-snug text-ink">
+        <p className="mt-4 text-[1.05rem] italic leading-snug text-ink">
           How can an interactive, personalised consumption and waste tracker make individuals more aware of the environmental impact of their everyday habits and encourage more sustainable consumption practices?
         </p>
         <ul className="mt-5 list-disc space-y-1.5 pl-5 text-ink-soft">
@@ -88,7 +88,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14" aria-labelledby="add-h">
-        <h2 id="add-h" className="font-display text-2xl font-semibold">
+        <h2 id="add-h" className="font-display font-semibold t-sub">
           How individual consumption adds up
         </h2>
         <p className="mt-3 leading-relaxed text-ink-soft">
@@ -97,7 +97,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12" aria-labelledby="help-h">
-        <h2 id="help-h" className="font-display text-2xl font-semibold">
+        <h2 id="help-h" className="font-display font-semibold t-sub">
           How ECHO helps
         </h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-ink-soft">
@@ -114,7 +114,7 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-12" aria-labelledby="proto-h">
-        <h2 id="proto-h" className="font-display text-2xl font-semibold">
+        <h2 id="proto-h" className="font-display font-semibold t-sub">
           An academic prototype
         </h2>
         <p className="mt-3 leading-relaxed text-ink-soft">

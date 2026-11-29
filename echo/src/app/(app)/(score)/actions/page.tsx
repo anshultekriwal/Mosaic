@@ -62,7 +62,7 @@ export default function ActionsPage() {
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <Eyebrow>Resource library</Eyebrow>
-                  <h2 id="lib-h" className="mt-1 font-display text-3xl font-semibold">
+                  <h2 id="lib-h" className="mt-1 font-display font-semibold t-title">
                     Learn and try
                   </h2>
                   <p className="mt-1 text-ink-soft">Opening an explainer for the first time earns {POINT_RULES.learn} Ripple Points, once per explainer.</p>
@@ -91,7 +91,7 @@ export default function ActionsPage() {
                             </span>
                           )}
                         </div>
-                        <h3 className="mt-3 font-display text-lg font-semibold">{x.title}</h3>
+                        <h3 className="mt-3 font-display font-semibold t-card">{x.title}</h3>
                         {isOpen || x.kind === "guide" ? <p className="mt-1 text-sm text-ink-soft">{x.text}</p> : null}
                         {isOpen && x.steps.length > 0 && (
                           <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
@@ -138,7 +138,7 @@ export default function ActionsPage() {
                   <MapPin className="h-6 w-6 text-[#0F5A8E]" aria-hidden />
                 </span>
                 <div>
-                  <h2 id="local-h" className="font-display text-2xl font-semibold">
+                  <h2 id="local-h" className="font-display font-semibold t-sub">
                     Local services{state.profile?.city ? ` in ${state.profile.city}` : ""}
                   </h2>
                   <p className="mt-1 text-ink-soft">

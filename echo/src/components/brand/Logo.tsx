@@ -84,11 +84,14 @@ export function Wordmark({
   variant = "light",
   tagline = false,
   size = "md",
+  plain = false,
 }: {
   className?: string;
   variant?: "light" | "dark";
   tagline?: boolean;
   size?: "sm" | "md" | "lg";
+  /** Without the full stops, as in the footer. */
+  plain?: boolean;
 }) {
   const text = variant === "light" ? "text-forest" : "text-ivory";
   const dot = variant === "light" ? "text-[#7FB26F]" : "text-sage";
@@ -98,11 +101,11 @@ export function Wordmark({
       <EchoMark className={sizes[0]} variant={variant} title="" />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display font-semibold tracking-tight", sizes[1], text)}>
-          ECHO<span className={dot}>.</span>
+          ECHO{!plain && <span className={dot}>.</span>}
         </span>
         {tagline && (
           <span className={cn("mt-1 text-[0.68rem] font-medium italic tracking-wide", variant === "light" ? "text-ink-soft" : "text-ivory/75")}>
-            Every Choice Has an Impact.
+            Every Choice Has an Impact{plain ? "" : "."}
           </span>
         )}
       </span>

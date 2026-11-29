@@ -39,7 +39,7 @@ export default function RewardsPage() {
                 <p className="mt-6 text-xs text-ivory/55">Ripple Points have no cash value and can&apos;t be redeemed. Real rewards would only come with verified partners.</p>
               </Card>
               <Card className="p-6">
-                <h2 className="font-display text-xl font-semibold">How to earn</h2>
+                <h2 className="font-display font-semibold t-sub">How to earn</h2>
                 <ul className="mt-3 divide-y divide-line text-sm">
                   {[
                     ["Complete your first assessment", POINT_RULES.baseline, "once"],
@@ -62,7 +62,7 @@ export default function RewardsPage() {
             </div>
 
             <section className="mt-12" aria-labelledby="badges-h">
-              <h2 id="badges-h" className="mb-4 font-display text-2xl font-semibold">
+              <h2 id="badges-h" className="mb-4 font-display font-semibold t-sub">
                 Badges · {earned.length} of {badges.length}
               </h2>
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -74,7 +74,7 @@ export default function RewardsPage() {
                         {!b.earned && <Lock className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full bg-paper p-0.5 text-ink-mute" aria-hidden />}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-lg font-semibold">{b.name}</h3>
+                        <h3 className="font-display font-semibold t-card">{b.name}</h3>
                         <p className="text-sm text-ink-soft">{b.description}</p>
                         <p className="mt-2 text-xs text-ink-mute">{b.requirement}</p>
                         <div className="mt-2">
@@ -89,7 +89,7 @@ export default function RewardsPage() {
             </section>
 
             <section className="mt-12" aria-labelledby="hist-h">
-              <h2 id="hist-h" className="mb-4 font-display text-2xl font-semibold">
+              <h2 id="hist-h" className="mb-4 font-display font-semibold t-sub">
                 Recent points
               </h2>
               <Card className="divide-y divide-line">

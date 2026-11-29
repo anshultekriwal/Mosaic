@@ -30,7 +30,7 @@ export default function ResultsPage() {
               </svg>
               <div className="relative animate-rise">
                 <Eyebrow className="text-sage">{state.profile?.nickname ? `${state.profile.nickname}, this is` : "This is"} {first ? "your starting point" : "your latest score"}</Eyebrow>
-                <h1 id="score-h" className="mt-2 font-display text-3xl font-semibold md:text-4xl">
+                <h1 id="score-h" className="mt-2 font-display font-semibold t-title">
                   Your ECHO Score
                 </h1>
                 <div className="mt-8 flex justify-center">
@@ -72,7 +72,7 @@ export default function ResultsPage() {
             {lead && (
               <section className="mt-12" aria-labelledby="opp-h">
                 <Eyebrow>Your biggest opportunity this week</Eyebrow>
-                <h2 id="opp-h" className="mb-4 mt-1 font-display text-3xl font-semibold">
+                <h2 id="opp-h" className="mb-4 mt-1 font-display font-semibold t-title">
                   One achievable change to start with
                 </h2>
                 <RecommendationCard rec={lead} featured />

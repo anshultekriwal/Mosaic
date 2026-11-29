@@ -43,10 +43,10 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
 export function PageHeader({ eyebrow, title, children, actions }: { eyebrow?: string; title: ReactNode; children?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
+      <div className="min-w-0 flex-1">
         {eyebrow && <Eyebrow className="mb-2">{eyebrow}</Eyebrow>}
-        <h1 className="font-display text-3xl font-semibold text-ink md:text-[2.6rem] md:leading-[1.1]">{title}</h1>
-        {children && <div className="mt-3 text-ink-soft md:text-lg">{children}</div>}
+        <h1 className="font-display font-semibold text-ink t-title">{title}</h1>
+        {children && <div className="mt-3 max-w-3xl text-ink-soft">{children}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>
@@ -320,7 +320,7 @@ export function EmptyState({ icon, title, children, action }: { icon?: ReactNode
   return (
     <div className="rounded-2xl border border-dashed border-line bg-paper/60 px-6 py-10 text-center">
       {icon && <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-sand text-forest">{icon}</div>}
-      <h3 className="font-display text-xl font-semibold">{title}</h3>
+      <h3 className="font-display font-semibold t-card">{title}</h3>
       {children && <div className="mx-auto mt-2 max-w-md text-sm text-ink-soft">{children}</div>}
       {action && <div className="mt-5 flex justify-center gap-2">{action}</div>}
     </div>

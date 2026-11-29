@@ -505,7 +505,7 @@ export function Questionnaire() {
   if (!state || !state.profile) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <h1 className="font-display text-3xl font-semibold">Let&apos;s set you up first</h1>
+        <h1 className="font-display font-semibold t-title">Let&apos;s set you up first</h1>
         <p className="mt-2 text-ink-soft">A couple of quick details, then the questionnaire.</p>
         <LinkButton href="/start" className="mt-6">
           Get started
@@ -560,7 +560,7 @@ export function Questionnaire() {
                 {current.scope && <span className="ml-2 rounded-full bg-paper px-2 py-0.5 text-xs ring-1 ring-line">{current.scope}</span>}
               </p>
             </div>
-            <h1 id="q-title" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold leading-snug outline-none md:text-[2.1rem]">
+            <h1 id="q-title" ref={headingRef} tabIndex={-1} className="font-display font-semibold outline-none t-title">
               {current.title}
             </h1>
             {current.subtitle && <p className="mt-2 text-ink-soft">{current.subtitle}</p>}
@@ -601,7 +601,7 @@ function Review({ answers, visible, onEdit }: { answers: Answers; visible: StepD
   const missing = visible.filter((s) => !s.answered(answers));
   return (
     <section className="animate-rise" aria-labelledby="review-h">
-      <h1 id="review-h" tabIndex={-1} className="font-display text-3xl font-semibold md:text-4xl">
+      <h1 id="review-h" tabIndex={-1} className="font-display font-semibold t-title">
         Ready for your ECHO Score.
       </h1>
       <p className="mt-2 text-ink-soft">

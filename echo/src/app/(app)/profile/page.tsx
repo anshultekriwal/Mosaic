@@ -32,7 +32,7 @@ export default function ProfilePage() {
       <div className="space-y-5">
         <Card className="p-6">
           <div className="flex items-start justify-between gap-4">
-            <h2 className="font-display text-xl font-semibold">About you</h2>
+            <h2 className="font-display font-semibold t-sub">About you</h2>
             {!demo && (
               <LinkButton href="/start" size="sm" variant="secondary">
                 Edit
@@ -50,7 +50,7 @@ export default function ProfilePage() {
         </Card>
 
         <Card className="p-6">
-          <h2 className="font-display text-xl font-semibold">Your journey</h2>
+          <h2 className="font-display font-semibold t-sub">Your journey</h2>
           <dl className="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
             <Item k="ECHO Score" v={d?.latest?.result.overall != null ? `${d.latest.result.overall} / 100` : "Not yet"} />
             <Item k="Weekly check-ins" v={String(state.records.filter((r) => r.source === "checkin").length)} />
@@ -60,7 +60,7 @@ export default function ProfilePage() {
         </Card>
         <Card className="flex flex-wrap items-center justify-between gap-3 p-6">
           <div>
-            <h2 className="font-display text-xl font-semibold">Settings</h2>
+            <h2 className="font-display font-semibold t-sub">Settings</h2>
             <p className="text-sm text-ink-soft">Reminders, comparisons, export, import and deleting your data.</p>
           </div>
           <LinkButton href="/settings" variant="secondary">

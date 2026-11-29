@@ -190,43 +190,33 @@ export function DemoBanner() {
 }
 
 export function Footer() {
+  const rows: [string, string[][]][] = [
+    ["My ECHO Score", SCORE_TABS.map((t) => [t.label, t.href])],
+    ["Learn", [["About Us", "/about"], ["Explore India", "/explore"], ["Methodology", "/methodology"], ["Community", "/community"]]],
+    ["You", [["Profile", "/profile"], ["Settings", "/settings"]]],
+  ];
   return (
-    <footer className="bg-moss text-ivory/80">
-      <div className="mx-auto max-w-5xl px-4 py-14 text-center md:px-6">
-        <div className="flex flex-col items-center">
-          <Wordmark variant="dark" tagline />
-          <p className="mt-4 max-w-md text-sm leading-relaxed">
-            A personal consumption and waste tracker for food, plastic and clothing. An academic prototype for <em>Art and Ecology in the Wake of Climate Change</em>.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-8 sm:grid-cols-3">
-          <FooterCol title="My ECHO Score" links={SCORE_TABS.map((t) => [t.label, t.href])} />
-          <FooterCol title="Learn" links={[["About Us", "/about"], ["Explore India", "/explore"], ["Methodology", "/methodology"], ["Community", "/community"]]} />
-          <FooterCol title="You" links={[["Profile", "/profile"], ["Settings", "/settings"]]} />
-        </div>
-      </div>
-      <div className="border-t border-ivory/10">
-        <p className="mx-auto max-w-5xl px-4 py-5 text-center text-xs text-ivory/60 md:px-6">
+    <footer className="bg-moss text-ivory/85">
+      <div className="mx-auto max-w-7xl px-4 pb-6 pt-8 md:px-6">
+        <Link href="/" aria-label="ECHO home" className="inline-block">
+          <Wordmark variant="dark" tagline plain size="sm" />
+        </Link>
+        <nav aria-label="Footer" className="mt-4 space-y-1.5 text-center text-sm">
+          {rows.map(([title, links]) => (
+            <p key={title} className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+              <span className="font-semibold text-sage">{title}</span>
+              {links.map(([l, h]) => (
+                <Link key={h} href={h} className="text-ivory hover:text-sage hover:underline">
+                  {l}
+                </Link>
+              ))}
+            </p>
+          ))}
+        </nav>
+        <p className="mt-5 border-t border-ivory/10 pt-4 text-center text-[0.7rem] text-ivory/55">
           ECHO Scores are an experimental, provisional measure of reported habits, not a validated environmental footprint. National figures are reported annual totals from the cited sources, not live data.
         </p>
       </div>
     </footer>
-  );
-}
-
-function FooterCol({ title, links }: { title: string; links: string[][] }) {
-  return (
-    <div>
-      <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-sage">{title}</h2>
-      <ul className="space-y-2 text-sm">
-        {links.map(([l, h]) => (
-          <li key={h}>
-            <Link href={h} className="hover:text-ivory">
-              {l}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

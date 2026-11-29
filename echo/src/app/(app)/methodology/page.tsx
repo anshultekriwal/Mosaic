@@ -29,8 +29,8 @@ export default function MethodologyPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 md:py-16">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">Methodology</p>
-      <h1 className="mt-3 font-display text-5xl font-semibold leading-tight">How ECHO works</h1>
-      <p className="mt-5 text-lg text-ink-soft">Everything that produces your score is listed here.</p>
+      <h1 className="mt-3 font-display font-semibold t-title">How ECHO works</h1>
+      <p className="mt-5 text-ink-soft">Everything that produces your score is listed here.</p>
       <p className="mt-4 rounded-2xl bg-sage-soft p-4 text-sm text-moss ring-1 ring-sage">
         <strong>Read this first.</strong> The ECHO Score is a provisional, experimental measure of <em>reported habits</em>. Its weights and scales are prototype assumptions chosen to be understandable and fair, not scientifically validated environmental coefficients. It is not a carbon footprint and doesn&apos;t estimate emissions or kilograms saved.
       </p>
@@ -142,7 +142,7 @@ export default function MethodologyPage() {
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mt-14 scroll-mt-24 font-display text-3xl font-semibold">
+    <h2 id={id} className="mt-14 scroll-mt-24 font-display font-semibold t-title">
       {children}
     </h2>
   );

@@ -40,11 +40,11 @@ export function Hero() {
     <section className="organic-bg">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-10 md:px-6 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pb-20">
         <div>
-          <h1 className="font-display text-[3.2rem] font-semibold uppercase leading-[0.98] tracking-[0.01em] sm:text-7xl lg:text-[5.6rem]">
-            <span className="block text-[#111A17]">Small choices</span>{" "}
-            <span className="block text-forest">A bigger ECHO</span>
+          <h1 className="font-display text-[clamp(1.75rem,5.6vw,4.1rem)] font-semibold uppercase leading-[1.02] tracking-[0.01em] lg:text-[clamp(2.6rem,4vw,4.1rem)]">
+            <span className="block whitespace-nowrap text-[#111A17]">Track your choices</span>{" "}
+            <span className="block whitespace-nowrap text-forest">Rethink your impact</span>
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
+          <p className="mt-7 max-w-xl leading-relaxed text-ink-soft">
             Discover the impact of what you eat, use, and wear. Track your habits, understand your footprint, and find your own path towards more sustainable living.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

@@ -1,7 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Info, Milk, Shirt, UtensilsCrossed } from "lucide-react";
-import { Disclosure } from "@/components/ui";
+import { ArrowUpRight, Milk, Shirt, UtensilsCrossed } from "lucide-react";
 import { DailyUnits, FoodComparison } from "./StatViz";
 import type { NationalStat } from "@/lib/content/india";
 import { cn } from "@/lib/cn";
@@ -16,7 +15,7 @@ const STYLE = {
 export function StatCard({ s }: { s: NationalStat }) {
   const st = STYLE[s.id];
   return (
-    <article className="flex flex-col rounded-2xl bg-paper p-6 shadow-soft ring-1 ring-line">
+    <article className="flex h-full flex-col rounded-2xl bg-paper p-6 shadow-soft ring-1 ring-line">
       <div className="flex items-center justify-between">
         <span className={cn("rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em]", st.chip)}>
           {st.n} · {st.name}
@@ -28,41 +27,16 @@ export function StatCard({ s }: { s: NationalStat }) {
       </p>
       <p className="mt-2 font-semibold text-ink">{s.cardLabel}</p>
       <p className="mt-1 text-sm text-ink-mute">{s.meta}</p>
-      {s.note && (
-        <p className="mt-3 flex gap-2 rounded-xl bg-lavender-soft px-3 py-2 text-sm font-semibold text-[#5E2F62]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {s.note}
-        </p>
-      )}
       <div className="my-5 h-px bg-line" />
-      <h3 className="font-display text-lg font-semibold">What does this mean?</h3>
+      <h3 className="font-display font-semibold t-card">What does this mean?</h3>
       <p className="mt-1 text-ink">{s.takeaway}</p>
-      <div className="mt-5">{s.id === "food" ? <FoodComparison /> : <DailyUnits millionTonnes={s.value} color={st.color} label={s.category.toLowerCase()} />}</div>
-      <Disclosure className="mt-5 border-t border-line pt-4 text-sm" summary={<span className="text-sm">About this estimate</span>}>
-        <dl className="space-y-2 text-ink-soft">
-          <div>
-            <dt className="font-semibold text-ink">What it includes</dt>
-            <dd>{s.about.includes}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink">Year</dt>
-            <dd>{s.about.period}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink">Household or national</dt>
-            <dd>{s.about.level}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink">Where it comes from</dt>
-            <dd>
-              {s.source.publisher}: {s.source.name}
-            </dd>
-          </div>
-        </dl>
-      </Disclosure>
-      <a href={s.source.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest">
+      <div className="mb-6 mt-5">{s.id === "food" ? <FoodComparison /> : <DailyUnits millionTonnes={s.value} color={st.color} label={s.category.toLowerCase()} />}</div>
+      <div className="mt-auto border-t border-line pt-4">
+      <a href={s.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest">
         Source: {s.source.publisher} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
         <span className="sr-only">(opens in a new tab)</span>
       </a>
+      </div>
     </article>
   );
 }

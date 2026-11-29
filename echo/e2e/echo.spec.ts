@@ -12,7 +12,13 @@ function watchErrors(page: Page) {
 test("landing page: hero, About, India statistics with sources, how it works", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Small choices A bigger ECHO");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Track your choices Rethink your impact");
+  // Exactly two lines: each phrase stays on one line.
+  const lineHeights = await page.locator("h1 span").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)));
+  for (const h of lineHeights) expect(Math.round(h)).toBe(1);
+  await expect(page.getByText("About this estimate")).toHaveCount(0);
+  const cardHeights = await page.locator("#india article").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+  expect(new Set(cardHeights).size).toBe(1);
   await expect(page.getByRole("link", { name: "Discover My ECHO Score" })).toBeVisible();
   await page.getByRole("button", { name: "Pause slideshow" }).click();
   await expect(page.getByRole("button", { name: "Play slideshow" })).toBeVisible();

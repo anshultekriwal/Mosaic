@@ -58,7 +58,7 @@ export function ChartFrame({
   return (
     <figure id={id} className={cn("scroll-mt-28 rounded-2xl bg-paper p-5 shadow-soft ring-1 ring-line/70", className)}>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold">{title}</h3>
+        <h3 className="font-display font-semibold t-card">{title}</h3>
         <div className="flex flex-wrap items-center gap-2">
           {actions}
           <div className="flex rounded-full bg-sand p-0.5" role="group" aria-label={`${title}: view as`}>

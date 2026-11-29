@@ -119,7 +119,7 @@ export default function InsightsPage() {
             {/* At a glance */}
             <section aria-labelledby="glance-h" className="mb-8">
               <Card className="p-6">
-                <h2 id="glance-h" className="font-display text-2xl font-semibold">
+                <h2 id="glance-h" className="font-display font-semibold t-sub">
                   Your progress at a glance
                 </h2>
                 <dl className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -165,7 +165,7 @@ export default function InsightsPage() {
             {/* Category cards */}
             <section aria-labelledby="catcards-h" className="mt-6">
               <Card className="p-6">
-                <h2 id="catcards-h" className="font-display text-xl font-semibold">
+                <h2 id="catcards-h" className="font-display font-semibold t-sub">
                   Your category breakdown
                 </h2>
                 <ul className="mt-4 divide-y divide-line">
@@ -239,7 +239,7 @@ export default function InsightsPage() {
 
             <section id="breakdown" aria-labelledby="breakdown-h" className="mt-14 scroll-mt-28">
               <Eyebrow>Score contribution</Eyebrow>
-              <h2 id="breakdown-h" className="mt-1 font-display text-3xl font-semibold">
+              <h2 id="breakdown-h" className="mt-1 font-display font-semibold t-title">
                 What shaped your latest score
               </h2>
               <p className="mt-2 max-w-2xl text-ink-soft">
@@ -273,7 +273,7 @@ function NextStep({ rec, low }: { rec: Recommendation; low: CategoryId }) {
         </span>
         <div className="flex-1">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-moss">What could you work on next? · Your next small step</p>
-          <h2 id="next-h" className="mt-1 font-display text-2xl font-semibold">
+          <h2 id="next-h" className="mt-1 font-display font-semibold t-sub">
             {rec.title}
           </h2>
           <p className="mt-1 text-ink-soft">{rec.how.map((h) => (/[.?!]$/.test(h) ? h : `${h}.`)).join(" ")}</p>
@@ -312,7 +312,7 @@ function CurrentHabits({ inputs }: { inputs: ScoreInputs }) {
   ];
   return (
     <section aria-labelledby="habits-h" className="mt-10">
-      <h2 id="habits-h" className="font-display text-2xl font-semibold">
+      <h2 id="habits-h" className="font-display font-semibold t-sub">
         Your current habits
       </h2>
       <p className="mt-1 text-sm text-ink-soft">From your latest check-in. Each habit links to the chart it affects.</p>
@@ -338,7 +338,7 @@ function Milestones({ score }: { score: number | null }) {
   const next = score != null ? nextMilestone(score) : null;
   return (
     <figure className="rounded-2xl bg-paper p-5 shadow-soft ring-1 ring-line/70">
-      <h3 className="font-display text-lg font-semibold">Personal milestones</h3>
+      <h3 className="font-display font-semibold t-card">Personal milestones</h3>
       <div className="mt-5 space-y-4">
         {[
           { label: "First milestone", target: INITIAL_MILESTONE, what: "Conscious Choices: a solid set of everyday habits" },
@@ -370,7 +370,7 @@ function Breakdown({ cat, result }: { cat: CategoryId; result: ScoreResult }) {
   return (
     <Card id={`breakdown-${cat}`} className="scroll-mt-28 p-5">
       <div className="flex items-center justify-between">
-        <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
+        <h3 className="flex items-center gap-2 font-display font-semibold t-card">
           <m.icon className="h-5 w-5 text-ink-mute" aria-hidden /> {m.label}
         </h3>
         <span className="font-display text-2xl font-semibold tabular">{c.score ?? "–"}</span>
@@ -465,7 +465,7 @@ function Scenario({ base, baseResult }: { base: ScoreInputs; baseResult: ScoreRe
           <p className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold uppercase tracking-wider text-moss">
             <FlaskConical className="h-3.5 w-3.5" aria-hidden /> Simulation
           </p>
-          <h2 id="sim-h" className="mt-3 font-display text-3xl font-semibold">
+          <h2 id="sim-h" className="mt-3 font-display font-semibold t-title">
             What if I changed this?
           </h2>
           <p className="mt-1 max-w-2xl text-ink-soft">Try changes and see the score they would give, calculated by the same engine. This is a what-if, not logged behaviour, and it doesn&apos;t change your history.</p>
