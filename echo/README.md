@@ -34,7 +34,7 @@ Open `/start?demo=1`, or choose **Explore the demo** on `/start`. A fictional pe
 
 ## Stack
 
-Next.js 16 (App Router, all routes static), React 19, TypeScript, Tailwind CSS 4, Recharts, Lucide, Zod, Vitest, Playwright, and optionally Supabase (auth and sync). UI primitives are hand-written in `src/components/ui.tsx` (shadcn-style) rather than generated, because the shadcn registry isn't reachable from the build environment. Fonts (DM Sans, Fraunces) are self-hosted via Fontsource, so builds need no network.
+Next.js 16 (App Router, all routes static), React 19, TypeScript, Tailwind CSS 4, Recharts, Lucide, Zod, Vitest, Playwright, and optionally Supabase (auth and sync). UI primitives are hand-written in `src/components/ui.tsx` (shadcn-style) rather than generated, because the shadcn registry isn't reachable from the build environment. Type: Georgia for body text and Oswald (self-hosted via Fontsource) for headings. Buttons and selected controls use the light-green theme.
 
 ## Project map
 
@@ -84,13 +84,18 @@ The national figures are taken from the project brief and link to:
 
 - UNEP Food Waste Index Report 2024: about 55 kg household food waste per person per year in India (and the 79 kg global household average used for comparison). <https://wedocs.unep.org/handle/20.500.11822/45230>
 - CPCB plastic waste, 2022–23: about 4.14 million tonnes per year. <https://www.pib.gov.in/PressReleasePage.aspx?PRID=2083801>
-- Ministry of Textiles mapping study: about 7.07 million tonnes of textile waste per year, pre- and post-consumer. <https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237779>
+- Ministry of Textiles mapping study: about 7.07 million tonnes of textile waste per year, pre- and post-consumer. The full report title still needs adding to `src/lib/content/india.ts`.
+- About 1.85 lakh tonnes of solid waste a day in India (home page, About Us, ripple): supplied in the content brief; add its source. <https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237779>
 
 These hosts weren't reachable from the build environment, so the figures and links could not be checked against the pages. Confirm them before presenting; they all live in `src/lib/content/india.ts`. Per-day and per-person figures are arithmetic on these totals and are labelled as such.
 
-## Imagery
+## Site structure
 
-The hero and Explore illustrations are original SVG artwork (`src/components/landing/HeroScenes.tsx`), so there are no licensing questions and no network dependency. To use photography instead, swap the scene components for `<img>` elements with alt text.
+Header tabs: About Us, My ECHO Score, Community, Explore India, Methodology. The menu button holds only Profile and Settings. My ECHO Score is one area with side tabs (Overview, Log, Insights, Take Action, My Goals, Rewards), built as the `src/app/(app)/(score)/` route group sharing `ScoreShell`.
+
+## Photographs
+
+Real photos are registered in `src/lib/content/photos.ts` (keys `hero-food`, `hero-plastic`, `hero-textiles`, `explore-food-1/2`, `explore-plastic-1/2`, `explore-textiles-1/2`). Put the files in `src/assets/photos/`, import them in that file and fill in `src`, `alt` and `credit`. Both builds pick them up; any empty key falls back to ECHO's illustration. `scripts/brand-assets.mjs` regenerates the logo SVGs.
 
 ## Accessibility
 

@@ -90,7 +90,7 @@ export default function AccountPage() {
             <label htmlFor="email" className="font-semibold">
               Email
             </label>
-            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input mt-2" autoComplete="email" />
+            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input mt-2 w-full" autoComplete="email" />
             <Button type="submit" className="mt-4">
               <Mail className="h-4 w-4" /> Email me a sign-in link
             </Button>

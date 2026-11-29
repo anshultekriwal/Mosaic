@@ -118,11 +118,11 @@ export function Onboarding() {
           }}
         >
           <StepHead n={1} title="A little about you" onBack={() => setStep("choose")}>
-            This shapes suggestions and lets us share household waste fairly. Nothing here is required except household size.
+            Please answer the following questions in order to create your ECHO score and provide personalised suggestions. Only household size is required.
           </StepHead>
           <Card className="space-y-7 p-6">
             <Field label="Name or nickname" hint="Optional. Only shown to you.">
-              <input value={form.nickname} onChange={(e) => upd("nickname", e.target.value.slice(0, 40))} aria-label="Name or nickname" className="input" placeholder="e.g. Aarav" autoComplete="nickname" />
+              <input value={form.nickname} onChange={(e) => upd("nickname", e.target.value.slice(0, 40))} aria-label="Name or nickname" className="input w-full" placeholder="e.g. Aarav" autoComplete="nickname" />
             </Field>
             <Field label="Age group">
               <Segmented<AgeGroup>
@@ -140,7 +140,7 @@ export function Onboarding() {
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="City" hint="Used for local resources. Never your exact address.">
-                <input value={form.city} onChange={(e) => upd("city", e.target.value.slice(0, 60))} list="cities" aria-label="City" className="input" placeholder="e.g. Pune" autoComplete="address-level2" />
+                <input value={form.city} onChange={(e) => upd("city", e.target.value.slice(0, 60))} list="cities" aria-label="City" className="input w-full" placeholder="e.g. Pune" autoComplete="address-level2" />
                 <datalist id="cities">
                   {CITIES.map((c) => (
                     <option key={c} value={c} />
@@ -148,7 +148,7 @@ export function Onboarding() {
                 </datalist>
               </Field>
               <Field label="Broad locality" hint="Optional, e.g. a neighbourhood or ward.">
-                <input value={form.locality} onChange={(e) => upd("locality", e.target.value.slice(0, 60))} aria-label="Broad locality" className="input" placeholder="Optional" />
+                <input value={form.locality} onChange={(e) => upd("locality", e.target.value.slice(0, 60))} aria-label="Broad locality" className="input w-full" placeholder="Optional" />
               </Field>
             </div>
             <Field label="Where do you live?">

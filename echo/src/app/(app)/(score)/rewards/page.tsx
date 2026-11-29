@@ -16,8 +16,8 @@ export default function RewardsPage() {
         const recent = [...ledger].filter((e) => e.at).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
         return (
           <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
-            <PageHeader eyebrow="Rewards" title="Ripple Points and badges">
-              Ripple Points reward showing up: checking in, setting and completing goals, and learning. They&apos;re separate from your ECHO Score, which only changes with your reported habits.
+            <PageHeader eyebrow="My ECHO Score · Rewards" title="Ripple Points and Badges">
+              Every small step deserves recognition. Earn Ripple Points by checking in, setting and completing goals, and exploring new ways to live more consciously. Your Ripple Points celebrate your participation and progress, while your ECHO Score reflects the everyday habits you report.
             </PageHeader>
 
             <div className="grid gap-5 md:grid-cols-[1fr_1.4fr]">

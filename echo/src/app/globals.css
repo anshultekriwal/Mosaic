@@ -26,8 +26,8 @@
   --color-chart-clothing: #b572b8;
   --color-chart-overall: #244b3b;
 
-  --font-sans: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: Georgia, "Times New Roman", ui-serif, serif;
+  --font-serif: "Oswald Variable", "Oswald", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
@@ -71,10 +71,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.font-display {
+/* Headings: a formal, boxy condensed face. Body: Georgia. */
+.font-display,
+h1,
+h2,
+h3 {
   font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
+  font-weight: 500;
 }
 
 .tabular {
@@ -116,7 +120,6 @@ input[type="range"] {
 }
 
 .input {
-  width: 100%;
   border-radius: 0.9rem;
   background: #fff;
   padding: 0.7rem 0.95rem;

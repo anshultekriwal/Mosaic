@@ -29,8 +29,9 @@ export default function ActionsPage() {
         const barriers = state.assessment?.answers.barriers ?? [];
         return (
           <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 md:py-12">
-            <PageHeader eyebrow="Take action" title="Your personalised suggestions">
-              Ranked by how much they could help, how easy they are{barriers.includes("cost") ? ", and favouring free options because you said cost is a barrier" : ""}. Nothing here asks you to buy new &ldquo;eco&rdquo; products when what you own will do.
+            <PageHeader eyebrow="My ECHO Score · Take Action" title="Your personalised suggestions">
+              Small changes can make a difference. Explore practical suggestions based on your habits, prioritising actions that are impactful, easy to follow and don&apos;t require additional spending. Start making more conscious choices TODAY.
+              {barriers.includes("cost") && <span className="mt-2 block text-sm text-ink-mute">Free options are ranked higher because you said cost is a barrier.</span>}
             </PageHeader>
 
             <div className="mb-6">
@@ -69,7 +70,7 @@ export default function ActionsPage() {
                 <label className="relative w-full max-w-sm">
                   <span className="sr-only">Search the library</span>
                   <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-mute" aria-hidden />
-                  <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: compost, bottle, tailor…" className="input pl-10" type="search" />
+                  <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: compost, bottle, tailor…" className="input w-full pl-10" type="search" />
                 </label>
               </div>
               <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

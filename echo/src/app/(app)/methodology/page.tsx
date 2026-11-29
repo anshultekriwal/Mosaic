@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import {
-  ALGORITHM_VERSION,
   CATEGORY_WEIGHTS,
   DISPOSAL_LABEL,
   DISPOSAL_SCORE,
@@ -30,11 +29,9 @@ export default function MethodologyPage() {
   return (
     <article className="mx-auto max-w-4xl px-4 py-12 md:py-16">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-forest">Methodology</p>
-      <h1 className="mt-3 font-display text-5xl font-semibold leading-tight">How ECHO works, in full.</h1>
-      <p className="mt-5 text-lg text-ink-soft">
-        Everything that produces your score is listed here. Current algorithm: <code className="rounded bg-sand px-1.5 py-0.5 text-sm">{ALGORITHM_VERSION}</code>.
-      </p>
-      <p className="mt-4 rounded-2xl bg-[#FFF4DB] p-4 text-sm text-[#6B4A00]">
+      <h1 className="mt-3 font-display text-5xl font-semibold leading-tight">How ECHO works</h1>
+      <p className="mt-5 text-lg text-ink-soft">Everything that produces your score is listed here.</p>
+      <p className="mt-4 rounded-2xl bg-sage-soft p-4 text-sm text-moss ring-1 ring-sage">
         <strong>Read this first.</strong> The ECHO Score is a provisional, experimental measure of <em>reported habits</em>. Its weights and scales are prototype assumptions chosen to be understandable and fair, not scientifically validated environmental coefficients. It is not a carbon footprint and doesn&apos;t estimate emissions or kilograms saved.
       </p>
 

@@ -6,7 +6,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, CircleHelp, Save } from "lucide-react";
 import { actions, useEcho } from "@/lib/state/store";
 import { Button, Counter, LinkButton, LoadingPage, OptionCard, ProgressBar, Segmented } from "@/components/ui";
-import { FoodContainer, PlasticCollection, PLASTIC_ITEM_META, PlasticItemIcon, WardrobeRail } from "@/components/assess/Visuals";
+import { PLASTIC_ITEM_META } from "@/components/assess/Visuals";
+import { WasteScale } from "@/components/assess/WasteScale";
 import { CATEGORY_META } from "@/lib/categories";
 import { cn } from "@/lib/cn";
 import { PLASTIC_ITEMS, REUSABLE_KINDS, type CategoryId, type Freq5, type ReusableKind, type ReuseFreq } from "@/lib/scoring/types";
@@ -73,13 +74,6 @@ const WASTE_PRESETS = [
   { g: 1250, label: "Over 1 kg" },
 ];
 
-function wasteAnalogy(g: number) {
-  if (g === 0) return "Almost nothing goes in the bin. Lovely.";
-  if (g < 200) return `About ${Math.max(1, Math.round(g / 150))} katori of food.`;
-  if (g < 600) return `Roughly ${Math.round(g / 150)} katoris, or a full plate of rice.`;
-  if (g < 1200) return `About ${(g / 400).toFixed(1)} full plates of food.`;
-  return `More than ${Math.floor(g / 400)} full plates of food.`;
-}
 
 export const STEPS: StepDef[] = [
   // ---------------- Food ----------------
@@ -149,45 +143,23 @@ export const STEPS: StepDef[] = [
     render: (a, set, hh) => {
       const g = a.foodWasteG;
       return (
-        <div className="grid items-center gap-6 md:grid-cols-[auto_1fr]">
-          <div className="mx-auto">
-            <FoodContainer grams={g ?? null} />
-          </div>
-          <div className="space-y-5">
-            <div className="flex flex-wrap gap-2">
-              {WASTE_PRESETS.map((p) => (
-                <button
-                  key={p.g}
-                  type="button"
-                  aria-pressed={g === p.g}
-                  onClick={() => set({ foodWasteG: p.g })}
-                  className={cn("rounded-full px-3.5 py-2 text-sm font-semibold ring-1 transition", g === p.g ? "bg-[#9A4A28] text-ivory ring-[#9A4A28]" : "bg-paper ring-line hover:ring-terracotta")}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-            <div>
-              <label htmlFor="waste-range" className="mb-1 flex items-baseline justify-between text-sm text-ink-soft">
-                <span>Or set it exactly</span>
-                <span className="font-display text-3xl font-semibold text-ink tabular">{g == null ? "–" : `${g.toLocaleString("en-IN")} g`}</span>
-              </label>
-              <input id="waste-range" type="range" min={0} max={2000} step={50} value={g ?? 0} onChange={(e) => set({ foodWasteG: Number(e.target.value) })} className="w-full" aria-valuetext={g == null ? "Not set" : `${g} grams per week`} />
-            </div>
-            <div className="rounded-2xl bg-terracotta-soft p-4 text-sm" aria-live="polite">
-              {g == null ? (
-                <span className="text-ink-soft">Not sure is fine. You can measure it this week with Quick Log.</span>
-              ) : (
-                <>
-                  <p className="font-semibold text-ink">{wasteAnalogy(g)}</p>
-                  <p className="mt-1 text-ink-soft">
-                    Shared across {hh} {hh === 1 ? "person" : "people"}, that&apos;s about <strong className="text-ink">{Math.round(g / hh)} g per person</strong> a week.
-                  </p>
-                </>
-              )}
-            </div>
+        <div className="space-y-5">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Quick ranges">
+            {WASTE_PRESETS.map((p) => (
+              <button
+                key={p.g}
+                type="button"
+                aria-pressed={g === p.g}
+                onClick={() => set({ foodWasteG: p.g })}
+                className={cn("rounded-full px-3.5 py-2 text-sm font-semibold ring-1 transition", g === p.g ? "bg-sage text-moss ring-[#7FB26F]" : "bg-paper ring-line hover:ring-forest/40")}
+              >
+                {p.label}
+              </button>
+            ))}
             <NotSure active={g === null} onClick={() => set({ foodWasteG: null })} />
           </div>
+          <WasteScale value={g ?? null} onChange={(v) => set({ foodWasteG: v })} householdSize={hh} />
+          {g === null && <p className="text-sm text-ink-soft">Not sure is fine. You can measure it this week with the daily log.</p>}
         </div>
       );
     },
@@ -257,7 +229,6 @@ export const STEPS: StepDef[] = [
       const unsure = PLASTIC_ITEMS.filter((k) => counts[k] === null).length;
       return (
         <div className="space-y-5">
-          <PlasticCollection counts={counts} />
           <p className="text-sm text-ink-soft" aria-live="polite">
             <strong className="text-ink">{total} items a week</strong>
             {total > 0 && <> is about {(total * 52).toLocaleString("en-IN")} a year at this rate.</>}
@@ -266,7 +237,6 @@ export const STEPS: StepDef[] = [
           <ul className="divide-y divide-line rounded-2xl bg-paper ring-1 ring-line">
             {PLASTIC_ITEMS.map((k) => (
               <li key={k} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                <PlasticItemIcon item={k} className="h-8 w-8" />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{PLASTIC_ITEM_META[k].label}</p>
                   <p className="text-xs text-ink-mute">{PLASTIC_ITEM_META[k].hint}</p>
@@ -366,8 +336,7 @@ export const STEPS: StepDef[] = [
     answered: (a) => has(a.clothesNew90),
     render: (a, set) => (
       <div className="space-y-5">
-        <WardrobeRail count={a.clothesNew90 ?? 0} />
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-paper p-6 ring-1 ring-line">
           <Counter size="lg" label="New garments in 90 days" value={a.clothesNew90 ?? null} onChange={(v) => set({ clothesNew90: v, essentialCount: Math.min(a.essentialCount ?? v, v) })} max={60} unit="items" />
           <NotSure active={a.clothesNew90 === null} onClick={() => set({ clothesNew90: null })} />
         </div>
@@ -383,8 +352,7 @@ export const STEPS: StepDef[] = [
     answered: (a) => has(a.clothesSecondhand90),
     render: (a, set) => (
       <div className="space-y-5">
-        <WardrobeRail count={a.clothesNew90 ?? 0} secondhand={a.clothesSecondhand90 ?? 0} />
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4 rounded-2xl bg-paper p-6 ring-1 ring-line">
           <Counter size="lg" label="Second-hand garments in 90 days" value={a.clothesSecondhand90 ?? null} onChange={(v) => set({ clothesSecondhand90: v })} max={60} unit="items" />
           <NotSure active={a.clothesSecondhand90 === null} onClick={() => set({ clothesSecondhand90: null })} />
         </div>
@@ -395,7 +363,7 @@ export const STEPS: StepDef[] = [
     id: "essential",
     category: "clothing",
     title: "Which of your new items were essential replacements?",
-    subtitle: "Tap a garment to switch it between Need (replacing something worn out) and Want (trend, sale or impulse).",
+    subtitle: "Essential means replacing something worn out or necessary. The rest are trend, sale or impulse purchases.",
     scope: "You",
     show: (a) => (a.clothesNew90 ?? 0) > 0,
     answered: (a) => has(a.essentialCount),
@@ -403,14 +371,20 @@ export const STEPS: StepDef[] = [
       const n = a.clothesNew90 ?? 0;
       const e = Math.min(a.essentialCount ?? 0, n);
       return (
-        <div className="space-y-4">
-          <WardrobeRail count={n} essential={e} onToggle={(i) => set({ essentialCount: i < e ? i : i + 1 })} />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm" aria-live="polite">
-              <strong>{e}</strong> essential · <strong>{n - e}</strong> discretionary
-            </p>
-            <Counter size="sm" label="Essential replacements" value={e} onChange={(v) => set({ essentialCount: v })} max={n} />
+
+        <div className="space-y-4 rounded-2xl bg-paper p-6 ring-1 ring-line">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="font-semibold">Essential replacements</p>
+            <Counter size="md" label="Essential replacements" value={e} onChange={(v) => set({ essentialCount: v })} max={n} />
           </div>
+          <div className="flex h-4 overflow-hidden rounded-full bg-sand" aria-hidden>
+            <div className="bg-[#4E8A5E] transition-[width]" style={{ width: `${n ? (e / n) * 100 : 0}%` }} />
+            <div className="bg-[#B572B8] transition-[width]" style={{ width: `${n ? ((n - e) / n) * 100 : 0}%` }} />
+          </div>
+          <p className="text-sm" aria-live="polite">
+            <span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-[#4E8A5E]" /> <strong>{e}</strong> essential (needs) ·{" "}
+            <span className="mx-1 inline-block h-2.5 w-2.5 rounded-full bg-[#B572B8]" /> <strong>{n - e}</strong> discretionary (wants) · of {n} new
+          </p>
         </div>
       );
     },

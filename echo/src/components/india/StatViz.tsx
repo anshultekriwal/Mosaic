@@ -1,45 +1,48 @@
 import { FOOD_WASTE_COMPARISON, perDayTonnes } from "@/lib/content/india";
 import { cn } from "@/lib/cn";
 
-/** Two bars, same source and unit (UNEP FWI 2024, kg per capita per year, households). */
+/** Two bars, same source and unit (UNEP Food Waste Index 2024, kg per person per year, households). */
 export function FoodComparison({ dark = false }: { dark?: boolean }) {
   const max = 100;
   return (
     <figure>
+      <p className={cn("mb-2 text-xs font-semibold uppercase tracking-[0.12em]", dark ? "text-ivory/70" : "text-ink-mute")}>A global comparison</p>
       <div className="space-y-3">
         {FOOD_WASTE_COMPARISON.map((d, i) => (
           <div key={d.label}>
-            <div className={cn("mb-1 flex justify-between text-sm", dark ? "text-ivory/85" : "text-ink-soft")}>
+            <div className={cn("mb-1 flex justify-between text-sm", dark ? "text-ivory/85" : "text-ink")}>
               <span>{d.label}</span>
               <span className="tabular font-semibold">{d.value} kg</span>
             </div>
-            <div className={cn("h-4 rounded-r", dark ? "bg-ivory/10" : "bg-sand")}>
-              <div className="h-4 rounded-r" style={{ width: `${(d.value / max) * 100}%`, background: i === 0 ? "#B85A33" : dark ? "#d9c7bc" : "#9b8f86" }} />
+            <div className={cn("h-3 rounded-full", dark ? "bg-ivory/10" : "bg-sand")}>
+              <div className="h-3 rounded-full" style={{ width: `${(d.value / max) * 100}%`, background: i === 0 ? "#B85A33" : "#9B958C" }} />
             </div>
           </div>
         ))}
       </div>
-      <figcaption className={cn("mt-2 text-xs", dark ? "text-ivory/60" : "text-ink-mute")}>Household food waste, kg per person per year. Source: UNEP Food Waste Index 2024.</figcaption>
+      <figcaption className={cn("mt-2 text-xs", dark ? "text-ivory/60" : "text-ink-mute")}>Household food waste, kg per person per year (2022 estimates).</figcaption>
     </figure>
   );
 }
 
 /**
- * Unit chart: each icon is 100 tonnes per day, i.e. ten 10-tonne trucks.
- * Pure arithmetic on the reported annual total.
+ * Unit chart with a fixed grid (20 columns, same size and spacing for every
+ * category). One square = 100 tonnes a day, so the number of squares is the
+ * daily figure, calculated from the annual estimate.
  */
 export function DailyUnits({ millionTonnes, color, label, dark = false }: { millionTonnes: number; color: string; label: string; dark?: boolean }) {
   const perDay = perDayTonnes(millionTonnes);
   const units = Math.round(perDay / 100);
   return (
     <figure>
-      <div className="flex flex-wrap gap-[3px]" role="img" aria-label={`${units} squares, each representing 100 tonnes per day, about ${perDay.toLocaleString("en-IN")} tonnes of ${label} every day.`}>
+      <p className={cn("mb-2 text-xs font-semibold uppercase tracking-[0.12em]", dark ? "text-ivory/70" : "text-ink-mute")}>One day of {label}</p>
+      <div className="grid grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]" role="img" aria-label={`${units} squares, each 100 tonnes: about ${perDay.toLocaleString("en-IN")} tonnes of ${label} a day.`}>
         {Array.from({ length: units }, (_, i) => (
-          <span key={i} className="h-2.5 w-2.5 rounded-[2px]" style={{ background: color, opacity: 0.55 + ((i * 37) % 45) / 100 }} />
+          <span key={i} className="aspect-square rounded-[2px]" style={{ background: color }} />
         ))}
       </div>
-      <figcaption className={cn("mt-3 text-xs", dark ? "text-ivory/60" : "text-ink-mute")}>
-        Each square = 100 tonnes a day. Total ≈ {perDay.toLocaleString("en-IN")} tonnes per day (annual total ÷ 365).
+      <figcaption className={cn("mt-2 text-xs", dark ? "text-ivory/60" : "text-ink-mute")}>
+        Each square = 100 tonnes a day. {units} squares ≈ {perDay.toLocaleString("en-IN")} tonnes a day, calculated from the annual estimate (÷ 365).
       </figcaption>
     </figure>
   );

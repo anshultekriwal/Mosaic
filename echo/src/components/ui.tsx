@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light";
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-forest text-ivory hover:bg-moss shadow-soft",
+  primary: "bg-sage text-moss hover:bg-[#A5CD99] shadow-soft ring-1 ring-[#9CC48F]",
   secondary: "bg-paper text-forest ring-1 ring-line hover:ring-forest/40 hover:bg-white",
   ghost: "text-forest hover:bg-forest/5",
   light: "bg-ivory text-moss hover:bg-white shadow-soft",
@@ -82,7 +82,7 @@ export function Toggle({ checked, onChange, label, description }: { checked: boo
         type="button"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cn("relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors", checked ? "bg-forest" : "bg-[#cfc9b9]")}
+        className={cn("relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors", checked ? "bg-[#5E8D52]" : "bg-[#cfc9b9]")}
       >
         <span className={cn("absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow transition-transform", checked && "translate-x-5")} />
       </button>
@@ -132,7 +132,7 @@ export function Counter({
         aria-label={`Increase ${label}`}
         disabled={v >= max}
         onClick={() => onChange(Math.min(max, value == null ? min + step : v + step))}
-        className={cn("grid place-items-center rounded-full bg-forest text-ivory transition hover:bg-moss disabled:opacity-30", big ? "h-12 w-12" : size === "sm" ? "h-8 w-8" : "h-10 w-10")}
+        className={cn("grid place-items-center rounded-full bg-sage text-moss transition hover:bg-[#A5CD99] disabled:opacity-30", big ? "h-12 w-12" : size === "sm" ? "h-8 w-8" : "h-10 w-10")}
       >
         <Plus className="h-4 w-4" />
       </button>
@@ -194,16 +194,16 @@ export function OptionCard({
       onClick={onClick}
       className={cn(
         "group flex w-full items-center gap-3 rounded-2xl p-4 text-left ring-1 transition-all duration-200",
-        selected ? "bg-forest text-ivory ring-forest shadow-lift" : "bg-paper text-ink ring-line hover:-translate-y-0.5 hover:ring-forest/40 hover:shadow-soft",
+        selected ? "bg-sage-soft text-ink ring-2 ring-[#7FB26F] shadow-soft" : "bg-paper text-ink ring-line hover:-translate-y-0.5 hover:ring-forest/40 hover:shadow-soft",
         className,
       )}
     >
-      {icon && <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", selected ? "bg-ivory/15" : "bg-sand")}>{icon}</span>}
+      {icon && <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-xl", selected ? "bg-sage" : "bg-sand")}>{icon}</span>}
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{title}</span>
-        {description && <span className={cn("mt-0.5 block text-sm", selected ? "text-ivory/80" : "text-ink-soft")}>{description}</span>}
+        {description && <span className="mt-0.5 block text-sm text-ink-soft">{description}</span>}
       </span>
-      <span aria-hidden className={cn("h-5 w-5 shrink-0 rounded-full ring-2 transition", selected ? "bg-sage ring-sage" : "ring-line")} />
+      <span aria-hidden className={cn("h-5 w-5 shrink-0 rounded-full ring-2 transition", selected ? "bg-[#5E8D52] ring-[#5E8D52]" : "ring-line")} />
     </button>
   );
 }
@@ -234,7 +234,7 @@ export function Segmented<T extends string>({
           className={cn(
             "rounded-full font-medium ring-1 transition",
             size === "sm" ? "px-3 py-1 text-xs" : "px-3.5 py-1.5 text-sm",
-            value === o.value ? "bg-forest text-ivory ring-forest" : "bg-paper text-ink-soft ring-line hover:ring-forest/40",
+            value === o.value ? "bg-sage text-moss ring-[#7FB26F] font-semibold" : "bg-paper text-ink-soft ring-line hover:ring-forest/40",
           )}
         >
           {o.label}

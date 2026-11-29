@@ -71,11 +71,11 @@ export function CategoryCard({ cat, result, trend, detailed = true }: { cat: Cat
   const opp = biggestOpportunity(result, cat);
   return (
     <Card className="flex flex-col overflow-hidden">
-      <div className={cn("flex items-center gap-4 p-5", m.soft)}>
-        <ScoreRing score={c.score} size={84} stroke={8} color={m.chart} label={`${m.label} score`} />
+      <div className="flex items-center gap-4 border-b border-line p-5">
+        <ScoreRing score={c.score} size={84} stroke={8} color="#4E8A5E" label={`${m.label} score`} />
         <div>
           <div className="flex items-center gap-2">
-            <m.icon className={cn("h-4 w-4", m.text)} aria-hidden />
+            <m.icon className="h-4 w-4 text-ink-mute" aria-hidden />
             <h3 className="font-display text-xl font-semibold">{m.impactLabel}</h3>
           </div>
           <p className="text-sm text-ink-soft">{c.score == null ? "Not enough answers to score" : `${c.score} / 100 · ${milestoneFor(c.score).label}`}</p>

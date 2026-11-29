@@ -21,7 +21,7 @@ export default function GoalsPage() {
         const suggestions = top.filter((r) => r.goal);
         return (
           <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
-            <PageHeader eyebrow="My goals" title="Small, measurable, yours">
+            <PageHeader eyebrow="My ECHO Score · My Goals" title="Small, measurable, yours">
               Goals are checked against your weekly check-ins from the week you set them. Completing one earns {POINT_RULES.goalComplete} Ripple Points, once.
             </PageHeader>
 
@@ -175,7 +175,7 @@ function CustomGoal() {
                   setMetric(v);
                   setTarget(METRIC_META[v].better === "higher" ? 70 : v === "foodWastePerPersonG" ? 150 : 2);
                 }}
-                className="input mt-1.5 font-normal"
+                className="input mt-1.5 w-full font-normal"
               >
                 {CUSTOM_METRICS.map((k) => (
                   <option key={k} value={k}>

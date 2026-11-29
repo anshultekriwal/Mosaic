@@ -16,6 +16,13 @@ export interface Source {
 
 export interface NationalStat {
   id: "food" | "plastic" | "clothing";
+  /** Card fields (home page). */
+  amount: string;
+  cardLabel: string;
+  meta: string;
+  takeaway: string;
+  note?: string;
+  about: { includes: string; period: string; level: string };
   category: string;
   headline: string;
   value: number;
@@ -51,6 +58,15 @@ export const SOURCES = {
 export const NATIONAL_STATS: NationalStat[] = [
   {
     id: "food",
+    amount: "55 kg",
+    cardLabel: "Of household food waste per person, every year",
+    meta: "India · 2022 estimate, published 2024",
+    takeaway: "Around 150 grams of household food waste per person, every day.",
+    about: {
+      includes: "Food and inedible parts (peels, bones, shells) thrown away by households. Retail and food-service waste are counted separately.",
+      period: "An estimate for 2022, published in UNEP's Food Waste Index Report 2024.",
+      level: "A national household estimate, expressed per person. It is not a measurement of any individual household.",
+    },
     category: "Food waste",
     headline: "The food we save matters as much as the food we eat.",
     value: 55,
@@ -76,6 +92,15 @@ export const NATIONAL_STATS: NationalStat[] = [
   },
   {
     id: "plastic",
+    amount: "4.14 million tonnes",
+    cardLabel: "Of plastic waste generated in India, every year",
+    meta: "India · 2022–23 reported data",
+    takeaway: "That's approximately 11,300 tonnes of plastic waste generated across India every day.",
+    about: {
+      includes: "All plastic waste reported by states and union territories, from households, shops, institutions and other sources. It is not only household single-use plastic.",
+      period: "Reported data for 2022–23.",
+      level: "A national total. The daily figure is the annual total divided by 365.",
+    },
     category: "Plastic waste",
     headline: "Used for minutes. Here for much longer.",
     value: 4.14,
@@ -102,6 +127,16 @@ export const NATIONAL_STATS: NationalStat[] = [
   },
   {
     id: "clothing",
+    amount: "7.07 million tonnes",
+    cardLabel: "Of textile waste generated in India, every year",
+    meta: "India · Ministry of Textiles mapping study",
+    takeaway: "Nearly 19,400 tonnes of textile waste are generated every day, across production and consumption.",
+    note: "Includes manufacturing waste. Not all of this comes from people throwing away clothes.",
+    about: {
+      includes: "Pre-consumer waste (factory offcuts and production rejects) and post-consumer waste (clothes and textiles people stop using).",
+      period: "From the Ministry of Textiles' textile waste mapping study (2026).",
+      level: "A national total across production and consumption. The daily figure is the annual total divided by 365.",
+    },
     category: "Textile waste",
     headline: "Wear the change, not just the trend.",
     value: 7.07,

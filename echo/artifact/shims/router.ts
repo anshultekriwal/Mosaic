@@ -22,6 +22,7 @@ const MAP: [string, string][] = [
   ["/methodology", "methodology"],
   ["/profile", "profile"],
   ["/account", "account"],
+  ["/settings", "settings"],
 ];
 
 export function pathToName(href: string): { name: string | null; anchor: string | null } {

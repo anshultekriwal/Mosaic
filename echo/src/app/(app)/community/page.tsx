@@ -22,8 +22,9 @@ export default function CommunityPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 md:py-12">
-      <PageHeader eyebrow="Community" title="How you compare, only when it's real">
-        ECHO will only show local comparisons built from real, consenting people. Never invented averages, never anyone&apos;s individual answers.
+      <PageHeader eyebrow="Community" title="See how your community is making an impact">
+        Explore how your ECHO Score compares with others in your community. Discover shared habits, celebrate collective progress and see how individual choices come together to create a bigger impact. Remember, it&apos;s not about being ahead of others, but about taking steps towards more conscious living together.
+        <span className="mt-3 block text-sm text-ink-mute">ECHO only shows comparisons built from real, consenting people: never invented averages, and never anyone&apos;s individual answers.</span>
       </PageHeader>
 
       <div className="grid gap-5 md:grid-cols-[1.3fr_1fr]">

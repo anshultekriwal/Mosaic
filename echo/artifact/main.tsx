@@ -1,7 +1,6 @@
 import { StrictMode, Suspense, useEffect, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/dm-sans";
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/oswald";
 import "../src/app/globals.css";
 import { useRouteName } from "./shims/router";
 import { LoadingPage } from "@/components/ui";
@@ -10,18 +9,20 @@ import Landing from "../src/app/page";
 import Start from "../src/app/(app)/start/page";
 import Assess from "../src/app/(app)/assess/page";
 import Results from "../src/app/(app)/results/page";
-import Impact from "../src/app/(app)/impact/page";
-import Log from "../src/app/(app)/log/page";
-import Insights from "../src/app/(app)/insights/page";
-import Actions from "../src/app/(app)/actions/page";
-import Goals from "../src/app/(app)/goals/page";
-import Rewards from "../src/app/(app)/rewards/page";
+import Impact from "../src/app/(app)/(score)/impact/page";
+import Log from "../src/app/(app)/(score)/log/page";
+import Insights from "../src/app/(app)/(score)/insights/page";
+import Actions from "../src/app/(app)/(score)/actions/page";
+import Goals from "../src/app/(app)/(score)/goals/page";
+import Rewards from "../src/app/(app)/(score)/rewards/page";
 import Community from "../src/app/(app)/community/page";
 import Explore from "../src/app/(app)/explore/page";
 import About from "../src/app/(app)/about/page";
 import Methodology from "../src/app/(app)/methodology/page";
 import Profile from "../src/app/(app)/profile/page";
 import Account from "../src/app/(app)/account/page";
+import Settings from "../src/app/(app)/settings/page";
+import { ScoreShell } from "@/components/shell/Nav";
 
 const PAGES: Record<string, ComponentType> = {
   demo: Start,
@@ -41,7 +42,10 @@ const PAGES: Record<string, ComponentType> = {
   methodology: Methodology,
   profile: Profile,
   account: Account,
+  settings: Settings,
 };
+
+const IN_SCORE = new Set(["impact", "log", "log-checkin", "insights", "actions", "goals", "rewards"]);
 
 const TITLES: Record<string, string> = { "": "ECHO. Every Choice Has an Impact." };
 
@@ -55,7 +59,13 @@ function App() {
   return (
     <AppLayout>
       <Suspense fallback={<LoadingPage />}>
-        <Page key={name} />
+        {IN_SCORE.has(name) ? (
+          <ScoreShell>
+            <Page key={name} />
+          </ScoreShell>
+        ) : (
+          <Page key={name} />
+        )}
       </Suspense>
     </AppLayout>
   );

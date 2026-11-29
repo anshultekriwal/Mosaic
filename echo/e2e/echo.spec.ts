@@ -12,12 +12,13 @@ function watchErrors(page: Page) {
 test("landing page: hero, About, India statistics with sources, how it works", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Small choices.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Small choices A bigger ECHO");
   await expect(page.getByRole("link", { name: "Discover My ECHO Score" })).toBeVisible();
   await page.getByRole("button", { name: "Pause slideshow" }).click();
   await expect(page.getByRole("button", { name: "Play slideshow" })).toBeVisible();
   await page.getByRole("button", { name: "Next slide" }).click();
-  await expect(page.getByRole("heading", { name: "Every action leaves an echo." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Every choice has an impact" })).toBeVisible();
+  await expect(page.getByText(/survey/i)).toHaveCount(0);
 
   // India section sits directly after About.
   const order = await page.evaluate(() => [...document.querySelectorAll("main > section")].map((s) => s.getAttribute("aria-labelledby") ?? s.getAttribute("aria-label")));
@@ -70,7 +71,7 @@ test("guest journey: profile, resumable questionnaire, score, logging, check-in"
   await page.getByRole("button", { name: "Next", exact: true }).click();
   // Food waste 250–500
   await page.getByRole("button", { name: "250–500 g" }).click();
-  await expect(page.getByText("per person")).toBeVisible();
+  await expect(page.getByText("Household food waste, per week")).toBeVisible();
 
   // Answers and position survive a reload.
   await page.reload();
@@ -105,7 +106,7 @@ test("guest journey: profile, resumable questionnaire, score, logging, check-in"
   await page.getByRole("button", { name: "Increase Second-hand garments in 90 days" }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByRole("heading", { name: /essential replacements/ })).toBeVisible();
-  await page.getByRole("button", { name: /Garment 1:/ }).click();
+  await page.getByRole("button", { name: "Increase Essential replacements" }).click();
   await page.getByRole("button", { name: "Next", exact: true }).click();
   // Remaining clothing questions: skip two, answer two
   await page.getByRole("radio", { name: "Rarely" }).click();
@@ -131,15 +132,14 @@ test("guest journey: profile, resumable questionnaire, score, logging, check-in"
 
   // Dashboard
   await page.goto("/impact");
-  await expect(page.getByRole("heading", { name: "Hello, Test." })).toBeVisible();
-  await expect(page.getByText("Starting point")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hello, Test" })).toBeVisible();
+  await expect(page.getByText("Starting point").first()).toBeVisible();
 
-  // Quick log: a fast double tap counts once.
+  // Daily log form: one carry bag; a double click on Save still saves once.
   await page.goto("/log");
-  await page.getByRole("button", { name: "I used something single-use" }).click();
-  const bag = page.getByRole("button", { name: "Carry bags", exact: true });
-  await bag.dblclick();
-  await expect(page.getByText(/wasn't counted twice/)).toBeVisible();
+  await page.getByRole("button", { name: "Increase Carry bags" }).click();
+  await page.getByRole("button", { name: "Save Today's Log" }).dblclick();
+  await expect(page.getByText(/Saved 1 entry/)).toBeVisible();
   const singleUse = page.locator("dt", { hasText: "Single-use items" }).locator("xpath=following-sibling::dd");
   await expect(singleUse).toHaveText("1");
   await page.reload();
@@ -147,15 +147,15 @@ test("guest journey: profile, resumable questionnaire, score, logging, check-in"
 
   // Check-in, twice for the same week: one record, points once.
   await page.getByRole("tab", { name: /Weekly check-in/ }).click();
-  await expect(page.getByText(/Prefilled with 1 quick log/)).toBeVisible();
-  await page.getByRole("button", { name: "Confirm this week" }).click();
+  await expect(page.getByText(/\(1 entry\)/)).toBeVisible();
+  await page.getByRole("button", { name: "Confirm This Week" }).click();
   await expect(page.getByText(/Check-in saved/)).toBeVisible();
   await page.goto("/rewards");
   const balance = page.locator("p.font-display.text-7xl");
   await expect(balance).toHaveText("35"); // 25 assessment + 10 check-in
   await page.goto("/log?tab=checkin");
   await expect(page.getByText(/already checked in for this week/)).toBeVisible();
-  await page.getByRole("button", { name: "Update this week" }).click();
+  await page.getByRole("button", { name: "Update This Week" }).click();
   await page.goto("/rewards");
   await expect(balance).toHaveText("35");
 
@@ -174,18 +174,19 @@ test("demo mode: labelled, and every main page renders without errors", async ({
   await expect(page.getByText(/Demo mode\./)).toBeVisible();
   await expect(page.getByText(/fictional/).first()).toBeVisible();
   for (const [path, heading] of [
-    ["/impact", "Hello, Ria."],
-    ["/log", "Quick log"],
+    ["/impact", "Hello, Ria"],
+    ["/log", "Daily log"],
     ["/insights", "What your data says"],
     ["/actions", "Your personalised suggestions"],
     ["/goals", "Small, measurable, yours"],
-    ["/rewards", "Ripple Points and badges"],
-    ["/community", "How you compare, only when it's real"],
+    ["/rewards", "Ripple Points and Badges"],
+    ["/community", "See how your community is making an impact"],
     ["/explore", "India's Consumption Story"],
-    ["/about", "Making everyday consumption visible."],
-    ["/methodology", "How ECHO works, in full."],
+    ["/about", "Making everyday consumption visible"],
+    ["/methodology", "How ECHO works"],
     ["/profile", "Ria"],
     ["/account", "Sign up or log in"],
+    ["/settings", "Settings"],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
@@ -196,7 +197,7 @@ test("demo mode: labelled, and every main page renders without errors", async ({
   const sim = page.getByRole("img", { name: /Simulated score: \d+/ });
   const before = await sim.getAttribute("aria-label");
   await page.getByRole("button", { name: "Increase Water bottles" }).last().click();
-  for (let i = 0; i < 6; i++) await page.getByRole("button", { name: "Increase Takeaway & food packs" }).last().click();
+  for (let i = 0; i < 6; i++) await page.getByRole("button", { name: "Increase Takeaway and food packaging" }).last().click();
   await expect(sim).not.toHaveAttribute("aria-label", before!);
   await expect(page.getByText("Simulation", { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
@@ -207,4 +208,29 @@ test("empty states: app pages without data point to the start", async ({ page })
   await expect(page.getByRole("heading", { name: /Your ECHO starts with five minutes/ })).toBeVisible();
   await page.goto("/community");
   await expect(page.getByText(/not enough participants yet/)).toBeVisible();
+});
+
+test("navigation: header tabs in order, menu holds only Profile and Settings, score area has side tabs", async ({ page, isMobile }) => {
+  await page.goto("/start?demo=1");
+  await page.waitForURL("**/impact");
+  const tabs = page.getByRole("navigation", { name: "Primary" }).locator("visible=true").first().getByRole("link");
+  await expect(tabs).toHaveText(["About Us", "My ECHO Score", "Community", "Explore India", "Methodology"]);
+  await page.getByRole("button", { name: "Profile and settings" }).click();
+  await expect(page.getByRole("navigation", { name: "Account" }).getByRole("link")).toHaveText(["Profile", "Settings"]);
+  await page.keyboard.press("Escape");
+  const side = page.getByRole("navigation", { name: "My ECHO Score" });
+  await expect(side.getByRole("link")).toHaveText(["Overview", "Log", "Insights", "Take Action", "My Goals", "Rewards"]);
+  await side.getByRole("link", { name: "Insights" }).click();
+  await expect(page.getByRole("heading", { name: "Your progress at a glance" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  void isMobile;
+});
+
+test("Explore India: the daily grid fills when scrolled into view", async ({ page }) => {
+  await page.goto("/explore");
+  const plastic = page.locator("#plastic");
+  await plastic.getByText("In perspective").scrollIntoViewIfNeeded();
+  await expect(plastic.getByText(/^11,300$/)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole("heading", { name: "Ready to see your ECHO?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Explore The Demo/ })).toBeVisible();
 });

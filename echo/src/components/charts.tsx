@@ -17,9 +17,11 @@ export interface SeriesDef {
 
 function TooltipBox({ active, payload, label, unit, series }: { active?: boolean; payload?: { dataKey: string; value: number | null }[]; label?: string; unit?: string; series: SeriesDef[] }) {
   if (!active || !payload?.length) return null;
+  const empty = payload.every((p) => p.value == null);
   return (
     <div className="rounded-xl bg-paper px-3 py-2 text-sm shadow-lift ring-1 ring-line">
       <p className="mb-1 font-semibold text-ink">{label}</p>
+      {empty && <p className="text-ink-soft">No check-in recorded</p>}
       {payload.map((p) => {
         const s = series.find((x) => x.key === p.dataKey);
         if (!s) return null;
@@ -36,6 +38,7 @@ function TooltipBox({ active, payload, label, unit, series }: { active?: boolean
 
 /** Chart frame with a figure caption and a chart/table toggle so data is never colour-only. */
 export function ChartFrame({
+  id,
   title,
   caption,
   children,
@@ -43,6 +46,7 @@ export function ChartFrame({
   actions,
   className,
 }: {
+  id?: string;
   title: string;
   caption?: ReactNode;
   children: ReactNode;
@@ -52,7 +56,7 @@ export function ChartFrame({
 }) {
   const [view, setView] = useState<"chart" | "table">("chart");
   return (
-    <figure className={cn("rounded-2xl bg-paper p-5 shadow-soft ring-1 ring-line/70", className)}>
+    <figure id={id} className={cn("scroll-mt-28 rounded-2xl bg-paper p-5 shadow-soft ring-1 ring-line/70", className)}>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <h3 className="font-display text-lg font-semibold">{title}</h3>
         <div className="flex flex-wrap items-center gap-2">
@@ -86,7 +90,7 @@ export function ChartFrame({
                 <tr key={i} className="border-t border-line">
                   {r.map((v, j) => (
                     <td key={j} className="py-1.5 pr-3">
-                      {v ?? "–"}
+                      {v ?? (j > 0 && r.slice(1).every((x) => x == null) ? (j === 1 ? "No check-in recorded" : "") : "–")}
                     </td>
                   ))}
                 </tr>
@@ -111,7 +115,7 @@ export function ChartFrame({
             {table.rows.map((r, i) => (
               <tr key={i}>
                 {r.map((v, j) => (
-                  <td key={j}>{v ?? "not recorded"}</td>
+                  <td key={j}>{v ?? "No check-in recorded"}</td>
                 ))}
               </tr>
             ))}
